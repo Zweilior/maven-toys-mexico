@@ -268,7 +268,7 @@ Pembagian tanggung jawab awal:
 | Clara | Data visualization dan dashboard development menggunakan D3.js |
 | Elsya | UI/UX design, wireframe, dan quality testing |
 
-Setiap anggota bertanggung jawab mendokumentasikan hasil pengerjaan sesuai bagian masing-masing.
+Setiap anggota bertanggung jawab mendokumentasikan hasil pengerjaan sesuai bagian masing-masing. Detail jobdesk ada di [Team Work Assignment](docs/team_work_assignment.md)
 
 ---
 

@@ -313,3 +313,9 @@ Tidak ditemukan missing values, duplikasi baris, duplikasi primary key, maupun f
 Beberapa kolom masih memerlukan standardisasi tipe data, khususnya atribut tanggal dan harga produk. Selain itu, ditemukan 77 catatan persediaan dengan nilai stok nol yang perlu dipertahankan sebagai informasi penting untuk analisis ketersediaan produk.
 
 Dengan demikian, keempat dataset dapat dilanjutkan ke tahap Data Cleaning dan Data Transformation tanpa memerlukan penghapusan data secara besar-besaran. Proses berikutnya akan difokuskan pada standardisasi tipe data, integrasi dataset, serta pembentukan struktur data yang mendukung perhitungan KPI dan pengembangan dashboard Business Intelligence.
+
+## 8. Responsibility
+
+Data Profiling awal dikerjakan oleh Arif sebagai BI Analyst untuk memahami struktur, karakteristik, dan kondisi awal dataset.
+
+Hasil profiling digunakan sebagai dasar bagi Mas Ferin dalam melanjutkan Data Quality Assessment dan Data Cleaning.

@@ -23,3 +23,7 @@ Dataset hasil transformasi disimpan pada:
 
 ## 5. Notes
 Setiap proses transformasi harus disertai penjelasan mengenai tujuan, metode, dan dampaknya terhadap data.
+
+## 6. Responsibility
+
+Mas Ferin bertanggung jawab melakukan Data Transformation dan integrasi dataset hingga menghasilkan data yang siap digunakan dalam proses Data Modeling dan analisis.

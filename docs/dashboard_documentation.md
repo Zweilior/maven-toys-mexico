@@ -30,3 +30,9 @@ Source code dashboard disimpan pada folder `dashboard/`.
 
 ## 6. Notes
 Implementasi dashboard harus menggunakan dataset final dan definisi KPI yang telah disepakati tim.
+
+## 7. Responsibility
+
+Clara bertanggung jawab terhadap pengembangan dashboard Business Intelligence menggunakan D3.js, termasuk implementasi visualisasi, filter, dan interaksi dashboard.
+
+Elsya membantu memberikan masukan terkait desain antarmuka dan pengalaman pengguna.

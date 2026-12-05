@@ -37,3 +37,9 @@ Fokus pada kondisi persediaan dan potensi risiko kehabisan stok.
 
 ## 6. Notes
 Jenis visualisasi dan interaksi dapat disesuaikan berdasarkan hasil Exploratory Data Analysis dan kebutuhan pengguna.
+
+## 7. Responsibility
+
+- Clara bertanggung jawab menentukan dan mengimplementasikan jenis visualisasi menggunakan D3.js.
+- Elsya bertanggung jawab merancang wireframe, tata letak, dan pengalaman pengguna.
+- Arif bertanggung jawab memvalidasi kesesuaian visualisasi dengan business problem dan KPI.
