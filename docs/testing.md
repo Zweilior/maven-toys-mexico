@@ -24,3 +24,11 @@ TODO: Dokumentasikan skenario, hasil aktual, dan status pengujian setelah implem
 ## 4. Conclusion
 
 TODO: Tuliskan kesimpulan berdasarkan hasil pengujian.
+
+## 5. Responsibility
+
+Elsya bertanggung jawab menyusun skenario pengujian dan melakukan evaluasi terhadap fungsi serta tampilan dashboard.
+
+Clara membantu memperbaiki permasalahan teknis yang ditemukan.
+
+Arif dan Mas Ferin membantu memvalidasi kesesuaian hasil KPI dan data yang ditampilkan.

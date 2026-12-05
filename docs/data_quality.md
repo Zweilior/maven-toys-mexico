@@ -26,3 +26,9 @@ Berdasarkan Data Profiling awal:
 
 ## 5. Conclusion
 Hasil Data Quality Assessment akan menjadi dasar penentuan tindakan Data Cleaning.
+
+## 6. Responsibility
+
+Mas Ferin bertanggung jawab melakukan Data Quality Assessment dan menentukan tindakan Data Cleaning berdasarkan hasil pemeriksaan kualitas data.
+
+Arif membantu memvalidasi temuan agar tindakan pengolahan data tetap sesuai dengan kebutuhan bisnis.

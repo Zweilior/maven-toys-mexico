@@ -17,3 +17,9 @@ TODO: Identifikasi dimension table.
 
 ## Relationships
 TODO: Dokumentasikan hubungan antartabel.
+
+## Responsibility
+
+Mas Ferin bertanggung jawab merancang dan mengimplementasikan Data Model, termasuk menentukan Fact Table, Dimension Table, grain, dan hubungan antartabel.
+
+Arif membantu memvalidasi model berdasarkan kebutuhan analisis dan KPI yang telah disepakati.
