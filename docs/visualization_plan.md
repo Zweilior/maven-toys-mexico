@@ -23,17 +23,32 @@ Fokus pada kondisi persediaan dan potensi risiko kehabisan stok.
 | Stock Cover | KPI Card |
 | Inventory Value | Bar Chart |
 
-## 4. Dashboard Interaction
-- Filter waktu.
-- Filter produk atau kategori.
-- Filter toko atau lokasi.
-- Tooltip untuk informasi detail.
+## 4. Dashboard Interaction & UX Layout
+
+Rancangan wireframe tersedia pada `visualizations/wireframes/dashboard_wireframe.html`.
+
+### Tata Letak (3 Zona Utama)
+1. **Zona Atas — Header & Global Filter Bar:**
+   - Filter Periode (`Year_Month`), Kota (`Store_City`), Tipe Lokasi (`Store_Location`), Toko (`Store_Name`), Kategori (`Product_Category`), serta tombol **Reset Filter**.
+2. **Zona Tengah — 7 KPI Cards (2 Kelompok):**
+   - *Profitability:* Revenue, Gross Profit, Gross Profit Margin, Units Sold.
+   - *Stock Availability:* Zero Stock Rate, Stock Cover (Median), Inventory Value — diberi penanda **Snapshot 30 Sep 2018**.
+3. **Zona Bawah — Grafik & Daftar Risiko Stok:**
+   - *Profitability:* Line Chart tren bulanan Revenue (& Gross Profit), Bar Chart Gross Profit / Units Sold per Kategori, dan Bar Chart Top Toko.
+   - *Stock Availability:* Bar Chart Inventory Value per Kategori/Kota dan tabel fokus kombinasi toko-produk berisiko (`Is_Zero_Stock = 1` & `Stock_Cover_Days` rendah).
+
+### Aturan Interaksi
+- **Filter waktu (`Year_Month`):** Hanya memengaruhi bagian *Profitability* (`fact_sales_monthly`). Bagian *Stock Availability* menggunakan `fact_inventory_snapshot` (foto stok per 30 September 2018), sehingga tetap konsisten dan tidak ikut terfilter oleh bulan penjualan.
+- **Filter toko, kota, lokasi, dan kategori:** Memengaruhi seluruh KPI dan visualisasi secara serentak.
+- **Cross-filtering:** Mengklik kategori pada Bar Chart akan menyorot kategori tersebut dan memfilter grafik lain; klik ulang atau tekan **Reset Filter** untuk mengembalikan tampilan awal.
+- **Tooltip:** Menampilkan nilai absolut (USD / unit), persentase margin atau hari stock cover, serta label periode/kategori yang sedang disorot.
 
 ## 5. Design Considerations
-- Visualisasi harus mudah dipahami.
-- Setiap grafik harus memiliki judul dan label yang jelas.
-- Pemilihan grafik harus sesuai karakteristik KPI.
-- Seluruh angka harus konsisten dengan hasil analisis.
+- **Hierarki visual:** Ringkasan 7 KPI ditempatkan paling atas agar pertanyaan bisnis terjawab dalam sekali lihat sebelum masuk ke grafik detail.
+- **Konsistensi rumus agregat:** Saat filter diterapkan, `Gross Profit Margin` dihitung dari `Total Gross_Profit / Total Revenue` dan `Stock Cover` dari `Total Stock_On_Hand / Total Avg_Daily_Units_90d` (mengikuti catatan pada `docs/data_model.md` dan `docs/data_transformation.md`).
+- **Format angka & label:** Nilai uang memakai format seragam (`USD`, 2 desimal penuh pada tooltip/sublabel dan ringkas `M`/`K` pada KPI card); bar chart kategori memakai orientasi horizontal agar nama kategori terbaca tanpa terpotong.
+- **Kontras & status risiko:** Gunakan warna netral untuk data umum dan penanda warna berkontras aman buta warna untuk status `Zero Stock` / risiko stok rendah.
+- **Empty state:** Jika kombinasi filter menghasilkan nol data, tampilkan pesan yang jelas beserta tombol **Reset Filter** alih-alih grafik kosong.
 
 ## 6. Notes
 Jenis visualisasi dan interaksi dapat disesuaikan berdasarkan hasil Exploratory Data Analysis dan kebutuhan pengguna.
