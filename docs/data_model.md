@@ -24,7 +24,7 @@ Data transaksi asli (satu baris per `Sale_ID`) tidak dimasukkan ke dashboard kar
 
 **fact_sales_monthly** (22.931 baris). Kolom angka: Transactions, Units, Revenue, Cost, Gross_Profit. Semuanya bisa dijumlahkan.
 
-**fact_inventory_snapshot** (1.593 baris). Kolom angka: Stock_On_Hand, Is_Zero_Stock, Inventory_Value, Retail_Value, Units_90d, Avg_Daily_Units_90d, Stock_Cover_Days. Stok bisa dijumlahkan antar toko atau produk, tapi tidak antar waktu karena hanya ada satu foto stok. Stock_Cover_Days adalah rasio, jadi kalau ingin hasil per kota atau kategori, hitung ulang dari totalnya.
+**fact_inventory_snapshot** (1.593 baris). Kolom angka: Stock_On_Hand, Is_Zero_Stock, Inventory_Value, Retail_Value, Units_91d, Avg_Daily_Units_91d, Stock_Cover_Days. Stok bisa dijumlahkan antar toko atau produk, tetapi tidak antar waktu karena hanya ada satu foto stok per 30 September 2018. `Units_91d` merupakan total unit terjual selama 91 hari terakhir (2 Juli–30 September 2018), sedangkan `Avg_Daily_Units_91d` dihitung dari `Units_91d / 91`. `Stock_Cover_Days` pada tingkat pasangan toko-produk hanya tersedia jika terdapat penjualan selama 91 hari. Untuk agregasi kota, kategori, toko, atau perusahaan, Stock Cover harus dihitung ulang dari total stok seluruh pasangan dibagi total rata-rata penjualan harian seluruh pasangan.
 
 ## Dimension Tables
 
@@ -59,7 +59,8 @@ Semua relasinya satu ke banyak: satu baris dimensi bisa dipakai banyak baris fak
 ## Catatan untuk Clara
 - File dibaca dari `data/final/` memakai `d3.csv(...)`, lalu disambung lewat `Store_ID`, `Product_ID`, dan `Date_Key`.
 - `Date_Key` di fakta penjualan selalu tanggal 1 tiap bulan. Untuk label bulan, pakai kolom `Year_Month` dari dim_date.
-- Margin dan Stock Cover jangan dirata-ratakan antar baris. Hitung dari total (lihat `data_transformation.md`).
+- Margin dan Stock Cover jangan dirata-ratakan antar baris. Hitung dari total. Untuk Stock Cover, gunakan `Total Stock_On_Hand / Total Avg_Daily_Units_91d`. Perhitungan agregat harus menggunakan seluruh record persediaan, termasuk pasangan toko-produk tanpa penjualan selama 91 hari terakhir. Pasangan tanpa penjualan memiliki `Stock_Cover_Days` bernilai null karena Stock Cover individual tidak dapat dihitung.
+- Target Stock Cover keseluruhan adalah minimal 20 hari, sedangkan target setiap toko adalah minimal 14 hari.
 
 ## Responsibility
 
