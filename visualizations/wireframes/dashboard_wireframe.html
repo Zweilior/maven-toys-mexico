@@ -211,9 +211,9 @@
           <div class="kpi-sub">77 dari 1.593 kombinasi toko-produk</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label"><span>Stock Cover (Median)</span><span class="tag">KPI 6</span></div>
-          <div class="kpi-value">17,7 hari</div>
-          <div class="kpi-sub">Basis penjualan 90 hari terakhir</div>
+          <div class="kpi-label"><span>Stock Cover (Agregat)</span><span class="tag">KPI 6</span></div>
+          <div class="kpi-value">16,53 hari</div>
+          <div class="kpi-sub">Target ≥20 hari · Basis penjualan 91 hari</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label"><span>Inventory Value</span><span class="tag">KPI 7</span></div>
@@ -221,6 +221,12 @@
           <div class="kpi-sub">Total: USD 300.209,58 (at cost)</div>
         </div>
       </div>
+      <p style="margin: 10px 0 0; font-size: 11px; color: var(--muted);">
+        Catatan: Angka yang ditampilkan pada wireframe merupakan angka acuan seluruh dataset sebelum filter diterapkan.
+        Pada dashboard aktual, KPI Profitability dihitung ulang mengikuti filter periode, kota, lokasi, toko, dan kategori.
+        KPI Stock Availability dihitung ulang mengikuti filter kota, lokasi, toko, dan kategori, tetapi tetap menggunakan
+        snapshot stok per 30 September 2018.
+      </p>
     </section>
 
     <!-- ZONA 3A: VISUALISASI PROFITABILITY -->
@@ -305,8 +311,13 @@
 
         <div class="chart-slot">
           <div>
-            <div class="chart-title">Tabel Prioritas — Risiko Stok Habis (Zero Stock &amp; Low Cover)</div>
-            <div class="chart-desc">Fokus pada 77 kombinasi stok = 0 yang masih memiliki penjualan 90 hari terakhir</div>
+            <div class="chart-title">Tabel Prioritas — Risiko Stok (Zero Stock & Low Cover)</div>
+            <div class="chart-desc">
+              Menampilkan kombinasi toko-produk dengan stok nol (77 kombinasi)
+              atau Stock Cover di bawah 7 hari. Low Cover hanya berlaku untuk
+              pasangan yang memiliki penjualan selama 91 hari terakhir.
+            </div>
+            <div class="chart-desc">Fokus pada 77 kombinasi stok = 0 yang masih memiliki penjualan selama 91 hari terakhir</div>
           </div>
           <table>
             <thead>
@@ -314,7 +325,8 @@
                 <th>Toko</th>
                 <th>Produk</th>
                 <th>Stok</th>
-                <th>Units 90d</th>
+                <th>Units 91d</th>
+                <th>Stock Cover</th>
                 <th>Status</th>
               </tr>
             </thead>
@@ -324,14 +336,16 @@
                 <td>Animal Figures</td>
                 <td>0</td>
                 <td>123</td>
+                <td>0,0 hari</td>
                 <td><span class="tag tag-danger">Zero Stock</span></td>
               </tr>
               <tr>
-                <td>[Contoh baris dinamis]</td>
+                <td>[Nama Toko]</td>
                 <td>[Nama Produk]</td>
-                <td>0</td>
-                <td>&gt; 0</td>
-                <td><span class="tag tag-warn">Restock</span></td>
+                <td>[Jumlah Stok]</td>
+                <td>[Units 91d]</td>
+                <td>[Stock Cover] hari</td>
+                <td><span class="tag tag-warn">Low Cover</span></td>
               </tr>
             </tbody>
           </table>
@@ -356,8 +370,19 @@
         <div>
           <strong>Konsistensi Angka &amp; Rumus</strong>
           <ul>
-            <li>Margin &amp; Stock Cover dihitung ulang dari total hasil filter, bukan rata-rata baris.</li>
-            <li>Format seragam: <code>USD</code> 2 desimal (atau <code>M</code>/<code>K</code> dengan angka penuh di sublabel), persentase 2 desimal, hari 1 desimal.</li>
+            <li>
+              Gross Profit Margin dihitung dari total Gross Profit dibagi total Revenue.
+              Stock Cover dihitung dari total Stock_On_Hand dibagi total Avg_Daily_Units_91d,
+              termasuk seluruh record inventory yang sesuai dengan filter aktif, termasuk
+              pasangan toko-produk tanpa penjualan.
+            </li>
+            <li>
+              Margin dan Stock Cover dihitung ulang dari total hasil filter, bukan rata-rata baris.
+            </li>
+            <li>
+              Format seragam: <code>USD</code> 2 desimal (atau <code>M</code>/<code>K</code>
+              dengan angka penuh di sublabel), persentase 2 desimal, hari 1 desimal.
+            </li>
           </ul>
         </div>
         <div>

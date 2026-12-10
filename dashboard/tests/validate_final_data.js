@@ -127,7 +127,24 @@ assert.equal(marginPct.toFixed(2), '27.79');
 assert.equal(zeroStockCount, 77);
 assert.equal(zeroStockRatePct.toFixed(2), '4.83');
 assert.equal(inventoryValue.toFixed(2), '300209.58');
-assert.equal(stockCoverMedian.toFixed(1), '17.7');
+assert.equal(stockCoverMedian.toFixed(1), '17.8');
+
+// Validasi Stock Cover agregat menggunakan seluruh stok inventory
+const totalStock = factInv.reduce(
+  (sum, r) => sum + Number(r.Stock_On_Hand),
+  0
+);
+
+const totalUnits91d = factInv.reduce(
+  (sum, r) => sum + Number(r.Units_91d),
+  0
+);
+
+const stockCoverOverall = totalStock / (totalUnits91d / 91);
+
+assert.equal(totalStock, 29742);
+assert.equal(totalUnits91d, 163754);
+assert.equal(stockCoverOverall.toFixed(2), '16.53');
 
 console.log('ALL DATA & KPI CHECKS PASSED');
 console.log(
