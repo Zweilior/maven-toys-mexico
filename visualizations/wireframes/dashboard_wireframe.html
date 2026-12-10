@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wireframe Dashboard — Maven Toys Mexico (Elsya)</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --dashed: #94a3b8;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --warn: #b45309;
+      --warn-bg: #fef3c7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .canvas { max-width: 1280px; margin: 0 auto; display: grid; gap: 16px; }
+    .wire-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #f8fafc;
+    }
+    .tag-warn { border-color: #f59e0b; background: var(--warn-bg); color: var(--warn); }
+    .tag-danger { border-color: #ef4444; background: var(--danger-bg); color: var(--danger); }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    .filters {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+    .filter-item label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    .fake-select, .fake-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px dashed var(--dashed);
+      border-radius: 6px;
+      font-size: 12px;
+      background: #f8fafc;
+      color: var(--text);
+    }
+    .fake-btn {
+      border-style: solid;
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+      text-align: center;
+      cursor: default;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .section-head h2 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 12px;
+      background: #fcfcfd;
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
+    .kpi-value { font-size: 22px; font-weight: 700; margin: 6px 0 2px; }
+    .kpi-sub { font-size: 11px; color: var(--muted); }
+    .chart-grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
+    .chart-grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .chart-slot {
+      border: 1.5px dashed var(--dashed);
+      border-radius: 6px;
+      padding: 12px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #fafbfc;
+    }
+    .chart-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .chart-desc { font-size: 12px; color: var(--muted); }
+    .sketch {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    th { font-size: 11px; color: var(--muted); background: #f8fafc; }
+    .ux-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; font-size: 12px; }
+    .ux-notes ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+    @media (max-width: 960px) {
+      .kpi-grid-4, .kpi-grid-3, .chart-grid-2, .chart-grid-eq { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="canvas">
+    <!-- ZONA 1: HEADER & GLOBAL FILTER -->
+    <section class="wire-box">
+      <header>
+        <div>
+          <h1>Maven Toys Mexico — Sales &amp; Inventory Dashboard</h1>
+          <p>Wireframe Low-Fidelity (UX Designer: Elsya) • Sumber data: <code>data/final/</code> (Jan 2017 – Sep 2018)</p>
+        </div>
+        <span class="tag">Layout: Desktop 1280px &amp; Responsive Stack</span>
+      </header>
+      <div class="filters" style="margin-top: 12px;">
+        <div class="filter-item">
+          <label>Periode (Year_Month) *</label>
+          <div class="fake-select">2017-01 s.d. 2018-09</div>
+        </div>
+        <div class="filter-item">
+          <label>Kota (Store_City)</label>
+          <div class="fake-select">Semua Kota (29)</div>
+        </div>
+        <div class="filter-item">
+          <label>Tipe Lokasi (Store_Location)</label>
+          <div class="fake-select">Semua Lokasi (4)</div>
+        </div>
+        <div class="filter-item">
+          <label>Toko (Store_Name)</label>
+          <div class="fake-select">Semua Toko (50)</div>
+        </div>
+        <div class="filter-item">
+          <label>Kategori (Product_Category)</label>
+          <div class="fake-select">Semua Kategori (5)</div>
+        </div>
+        <div class="filter-item">
+          <label>Aksi Filter</label>
+          <div class="fake-btn">Reset Filter</div>
+        </div>
+      </div>
+      <p style="margin: 8px 0 0; font-size: 11px; color: var(--muted);">
+        *Catatan UX: Filter <strong>Periode</strong> hanya memengaruhi komponen <em>Profitability</em> (<code>fact_sales_monthly</code>). Bagian <em>Stock Availability</em> memakai foto stok per <strong>30 September 2018</strong> (<code>fact_inventory_snapshot</code>).
+      </p>
+    </section>
+
+    <!-- ZONA 2: KPI SUMMARY CARDS (7 KPI) -->
+    <section class="wire-box">
+      <div class="section-head">
+        <h2>1. Profitability KPIs (Data Penjualan)</h2>
+        <span class="tag">Angka acuan: data_transformation.md</span>
+      </div>
+      <div class="kpi-grid-4">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Revenue</span><span class="tag">KPI 1</span></div>
+          <div class="kpi-value">USD 14,44M</div>
+          <div class="kpi-sub">Total: USD 14.444.572,35</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Gross Profit</span><span class="tag">KPI 2</span></div>
+          <div class="kpi-value">USD 4,01M</div>
+          <div class="kpi-sub">Total: USD 4.014.029,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Gross Profit Margin</span><span class="tag">KPI 3</span></div>
+          <div class="kpi-value">27,79%</div>
+          <div class="kpi-sub">Rumus: Total Profit / Total Revenue</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Units Sold</span><span class="tag">KPI 4</span></div>
+          <div class="kpi-value">1.090.565</div>
+          <div class="kpi-sub">Dari 829.262 transaksi</div>
+        </div>
+      </div>
+
+      <div class="section-head" style="margin-top: 14px;">
+        <h2>2. Stock Availability KPIs</h2>
+        <span class="tag tag-warn">Snapshot 30 Sep 2018</span>
+      </div>
+      <div class="kpi-grid-3">
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Zero Stock Rate</span><span class="tag tag-danger">KPI 5</span></div>
+          <div class="kpi-value">4,83%</div>
+          <div class="kpi-sub">77 dari 1.593 kombinasi toko-produk</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Stock Cover (Median)</span><span class="tag">KPI 6</span></div>
+          <div class="kpi-value">17,7 hari</div>
+          <div class="kpi-sub">Basis penjualan 90 hari terakhir</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span>Inventory Value</span><span class="tag">KPI 7</span></div>
+          <div class="kpi-value">USD 300,21K</div>
+          <div class="kpi-sub">Total: USD 300.209,58 (at cost)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA 3A: VISUALISASI PROFITABILITY -->
+    <section class="wire-box">
+      <div class="section-head">
+        <h2>3. Visualisasi Profitability Analysis</h2>
+        <span class="tag">Interaksi: Hover Tooltip + Click-to-Filter</span>
+      </div>
+      <div class="chart-grid-2">
+        <div class="chart-slot">
+          <div>
+            <div class="chart-title">Line Chart — Tren Bulanan Revenue (&amp; Gross Profit)</div>
+            <div class="chart-desc">Sumbu X: <code>Year_Month</code> (21 bulan) • Sumbu Y: USD • Tooltip: Revenue, Profit, Margin %</div>
+          </div>
+          <div class="sketch">
+            <svg viewBox="0 0 360 90" width="100%" height="90" aria-label="Wireframe Line Chart">
+              <line x1="20" y1="75" x2="345" y2="75" stroke="#94a3b8" stroke-width="1.5" />
+              <line x1="20" y1="10" x2="20" y2="75" stroke="#94a3b8" stroke-width="1.5" />
+              <polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="25,62 65,55 105,58 145,42 185,46 225,28 265,34 305,18 340,22" />
+              <polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" points="25,68 65,64 105,66 145,56 185,58 225,48 265,52 305,40 340,44" />
+            </svg>
+          </div>
+          <div class="chart-desc">Legenda: Garis penuh = Revenue • Garis putus = Gross Profit</div>
+        </div>
+
+        <div class="chart-slot">
+          <div>
+            <div class="chart-title">Bar Chart — Gross Profit &amp; Units Sold per Kategori</div>
+            <div class="chart-desc">Toggle metrik: <code>Gross Profit</code> / <code>Units Sold</code> • Klik bar untuk memfilter dashboard</div>
+          </div>
+          <div class="sketch">
+            <svg viewBox="0 0 260 90" width="100%" height="90" aria-label="Wireframe Bar Chart Kategori">
+              <rect x="65" y="10" width="175" height="12" fill="#cbd5e1" />
+              <rect x="65" y="27" width="140" height="12" fill="#cbd5e1" />
+              <rect x="65" y="44" width="110" height="12" fill="#cbd5e1" />
+              <rect x="65" y="61" width="82" height="12" fill="#cbd5e1" />
+              <rect x="65" y="78" width="55" height="12" fill="#cbd5e1" />
+              <text x="4" y="20" font-size="9" fill="#475569">Toys</text>
+              <text x="4" y="37" font-size="9" fill="#475569">Art &amp; Crafts</text>
+              <text x="4" y="54" font-size="9" fill="#475569">Games</text>
+              <text x="4" y="71" font-size="9" fill="#475569">Electronics</text>
+              <text x="4" y="88" font-size="9" fill="#475569">Sports</text>
+            </svg>
+          </div>
+          <div class="chart-desc">Urutan: Descending agar kategori kontributor terbesar langsung terlihat</div>
+        </div>
+      </div>
+
+      <div class="chart-slot" style="margin-top: 12px; min-height: 150px;">
+        <div>
+          <div class="chart-title">Bar Chart — Top / Bottom Toko berdasarkan Units Sold &amp; Gross Profit</div>
+          <div class="chart-desc">Menampilkan Top 10 toko (atau perbandingan tipe lokasi: Downtown, Commercial, Residential, Airport)</div>
+        </div>
+        <div class="chart-desc" style="margin-top: 16px;">[Slot Horizontal/Vertical Bar Chart + Tooltip nama toko, kota, transaksi, margin %]</div>
+      </div>
+    </section>
+
+    <!-- ZONA 3B: VISUALISASI STOCK AVAILABILITY -->
+    <section class="wire-box">
+      <div class="section-head">
+        <h2>4. Visualisasi Stock Availability Analysis</h2>
+        <span class="tag tag-warn">Snapshot 30 Sep 2018</span>
+      </div>
+      <div class="chart-grid-eq">
+        <div class="chart-slot">
+          <div>
+            <div class="chart-title">Bar Chart — Inventory Value per Kategori / Kota</div>
+            <div class="chart-desc">Sumbu: <code>Product_Category</code> atau <code>Store_City</code> • Nilai: <code>Inventory_Value</code> (USD)</div>
+          </div>
+          <div class="sketch">
+            <svg viewBox="0 0 260 90" width="100%" height="90" aria-label="Wireframe Bar Chart Inventory">
+              <rect x="20" y="18" width="32" height="58" fill="#cbd5e1" />
+              <rect x="68" y="30" width="32" height="46" fill="#cbd5e1" />
+              <rect x="116" y="40" width="32" height="36" fill="#cbd5e1" />
+              <rect x="164" y="50" width="32" height="26" fill="#cbd5e1" />
+              <rect x="212" y="58" width="32" height="18" fill="#cbd5e1" />
+              <line x1="10" y1="76" x2="250" y2="76" stroke="#94a3b8" stroke-width="1.5" />
+            </svg>
+          </div>
+          <div class="chart-desc">Tooltip menampilkan Inventory Value, total Stock_On_Hand, dan Stock Cover agregat</div>
+        </div>
+
+        <div class="chart-slot">
+          <div>
+            <div class="chart-title">Tabel Prioritas — Risiko Stok Habis (Zero Stock &amp; Low Cover)</div>
+            <div class="chart-desc">Fokus pada 77 kombinasi stok = 0 yang masih memiliki penjualan 90 hari terakhir</div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Toko</th>
+                <th>Produk</th>
+                <th>Stok</th>
+                <th>Units 90d</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Maven Toys Guadalajara 1</td>
+                <td>Animal Figures</td>
+                <td>0</td>
+                <td>123</td>
+                <td><span class="tag tag-danger">Zero Stock</span></td>
+              </tr>
+              <tr>
+                <td>[Contoh baris dinamis]</td>
+                <td>[Nama Produk]</td>
+                <td>0</td>
+                <td>&gt; 0</td>
+                <td><span class="tag tag-warn">Restock</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZONA 4: CATATAN UX & INTERAKSI -->
+    <section class="wire-box">
+      <div class="section-head">
+        <h2>5. Rekomendasi UX &amp; Aturan Interaksi (Elsya)</h2>
+        <span class="tag">Panduan untuk Implementasi Clara</span>
+      </div>
+      <div class="ux-notes">
+        <div>
+          <strong>Hierarki Baca &amp; Layout</strong>
+          <ul>
+            <li>Pola baca atas ke bawah: Filter Global &rarr; 7 Ringkasan KPI &rarr; Grafik Penjualan &rarr; Grafik &amp; Risiko Stok.</li>
+            <li>Label kategori diposisikan horizontal pada bar chart agar teks panjang tidak terpotong.</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Konsistensi Angka &amp; Rumus</strong>
+          <ul>
+            <li>Margin &amp; Stock Cover dihitung ulang dari total hasil filter, bukan rata-rata baris.</li>
+            <li>Format seragam: <code>USD</code> 2 desimal (atau <code>M</code>/<code>K</code> dengan angka penuh di sublabel), persentase 2 desimal, hari 1 desimal.</li>
+          </ul>
+        </div>
+        <div>
+          <strong>Feedback &amp; Edge Cases</strong>
+          <ul>
+            <li>Tampilkan pesan <em>empty state</em> + tombol "Reset Filter" jika kombinasi filter menghasilkan 0 baris.</li>
+            <li>Nonaktifkan / beri info jelas jika filter bulan diubah agar user tahu KPI stok tetap per 30 Sep 2018.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
