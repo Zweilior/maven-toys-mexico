@@ -42,7 +42,8 @@ Pengujian dijalankan menggunakan `node dashboard/tests/validate_final_data.js` t
 | Gross Profit Margin | 27,79% | 27,79% | Pass |
 | Zero Stock Rate | 4,83% (77 / 1.593) | 4,83% (77 / 1.593) | Pass |
 | Inventory Value | USD 300.209,58 | USD 300.209,58 | Pass |
-| Stock Cover (Median) | 17,7 hari (1.500 baris non-kosong) | 17,7 hari | Pass |
+| Stock Cover (Agregat) | 16,53 hari | 16,53 hari | Pass |
+| Stock Cover (Median) | 17,8 hari (1.502 baris non-kosong) | 17,8 hari | Pass |
 
 ### 3.2 Dashboard Testing Scenarios (Rencana Uji Implementasi D3.js)
 Pengujian UI dan fungsionalitas dashboard menunggu selesainya implementasi source code pada `dashboard/src/` oleh Clara.
@@ -51,7 +52,7 @@ Pengujian UI dan fungsionalitas dashboard menunggu selesainya implementasi sourc
 |---|---|---|---|---|
 | TC-01 | Muat halaman awal tanpa filter | Seluruh 7 KPI card, grafik Profitability, dan grafik Stock Availability tampil sesuai angka acuan | Belum diuji (`dashboard/src/` belum tersedia) | Pending |
 | TC-02 | Validasi agregasi Margin saat difilter | `Gross Profit Margin` dihitung dari `Total Gross_Profit / Total Revenue`, bukan rata-rata per baris | Belum diuji | Pending |
-| TC-03 | Validasi agregasi Stock Cover saat difilter | `Stock Cover` per kategori/kota dihitung dari `Total Stock_On_Hand / Total Avg_Daily_Units_90d` | Belum diuji | Pending |
+| TC-03 | Validasi agregasi Stock Cover saat difilter | `Stock Cover` per kategori/kota dihitung dari `Total Stock_On_Hand / Total Avg_Daily_Units_91d` | Belum diuji | Pending |
 | TC-04 | Filter Periode (`Year_Month`) | Grafik & KPI penjualan berubah sesuai rentang bulan; KPI stok tetap menampilkan snapshot 30 Sep 2018 | Belum diuji | Pending |
 | TC-05 | Filter Kategori & Toko/Kota/Lokasi | Seluruh KPI card, grafik penjualan, grafik stok, dan tabel risiko berubah serentak | Belum diuji | Pending |
 | TC-06 | Interaksi Cross-Filter & Tooltip | Hover menampilkan detail angka + satuan yang benar; klik bar memfilter visualisasi lain | Belum diuji | Pending |
