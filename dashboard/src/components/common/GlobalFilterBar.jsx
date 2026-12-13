@@ -48,7 +48,7 @@ export default function GlobalFilterBar({
         {/* 1. Periode (Year_Month) */}
         <div className="filter-field">
           <label className="filter-label" htmlFor="filter-start-month">
-            Periode (Year_Month) <span className="period-star">*</span>
+            Periode <span className="period-star">*</span>
           </label>
           <div className="period-pair">
             <select
@@ -84,7 +84,7 @@ export default function GlobalFilterBar({
         {/* 2. Kota */}
         <div className="filter-field">
           <label className="filter-label" htmlFor="filter-city">
-            Kota (Store_City)
+            Kota
           </label>
           <select
             id="filter-city"
@@ -104,7 +104,7 @@ export default function GlobalFilterBar({
         {/* 3. Tipe Lokasi */}
         <div className="filter-field">
           <label className="filter-label" htmlFor="filter-location">
-            Tipe Lokasi (Store_Location)
+            Tipe Lokasi
           </label>
           <select
             id="filter-location"
@@ -124,7 +124,7 @@ export default function GlobalFilterBar({
         {/* 4. Toko (dinamis mengikuti Kota & Tipe Lokasi) */}
         <div className="filter-field">
           <label className="filter-label" htmlFor="filter-store">
-            Toko (Store_Name)
+            Toko
           </label>
           <select
             id="filter-store"
@@ -144,7 +144,7 @@ export default function GlobalFilterBar({
         {/* 5. Kategori */}
         <div className="filter-field">
           <label className="filter-label" htmlFor="filter-category">
-            Kategori (Product_Category)
+            Kategori
           </label>
           <select
             id="filter-category"

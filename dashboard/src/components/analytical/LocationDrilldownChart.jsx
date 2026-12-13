@@ -228,13 +228,9 @@ export default function LocationDrilldownChart({
     <section className="surface-card" aria-label="Visual 3 Perbandingan Lokasi Kota dan Toko">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            Gerai Airport (3 toko) menghasilkan rata-rata profit per toko 62% lebih tinggi dari lokasi lain
-          </h3>
+          <h3 className="chart-insight">Performa per Lokasi, Kota &amp; Toko</h3>
           <p className="chart-subtitle">
-            <span>Visual 3 · Drill-Down Bar Chart</span>
-            <span>·</span>
-            <span>Klik Tipe Lokasi / Kota → Daftar Toko → Klik Toko buka Detail SKU di Tab 3</span>
+            <span>Gerai Airport (3 toko) menghasilkan rata-rata profit per toko 62% lebih tinggi dari lokasi lain</span>
           </p>
         </div>
 

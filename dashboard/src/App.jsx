@@ -360,11 +360,7 @@ export default function App() {
           <div className="tab-intro">
             <div>
               <h1>Executive Overview</h1>
-              <p>KPI Strategis &amp; Tren Utama Penjualan serta Ketersediaan Stok</p>
             </div>
-            <span className="badge badge-neutral">
-              Persona Utama: Regional / Operations Manager
-            </span>
           </div>
 
           <KpiSection kpis={kpis} hasDimensionFilter={hasDimensionFilter} />
@@ -402,11 +398,7 @@ export default function App() {
           <div className="tab-intro">
             <div>
               <h1>Analytical View</h1>
-              <p>Perbandingan Segmen Lokasi/Toko, Portofolio 35 Produk &amp; Komposisi Modal Persediaan</p>
             </div>
-            <span className="badge badge-neutral">
-              Persona: Operations Manager &amp; Merchandising Manager
-            </span>
           </div>
 
           <LocationDrilldownChart
@@ -469,11 +461,8 @@ export default function App() {
           <div className="tab-intro">
             <div>
               <h1>Detail &amp; Diagnostic</h1>
-              <p>Distribusi Risiko Stok, Kepatuhan Target Stock Cover &amp; Daftar Aksi Restock SKU–Toko</p>
             </div>
-            <span className="badge badge-warn">
-              Snapshot 30 Sep 2018 · Persona Utama: Inventory / Merchandising Manager
-            </span>
+            <span className="badge badge-warn">Snapshot 30 Sep 2018</span>
           </div>
 
           <div className="chart-grid-equal">
@@ -507,6 +496,8 @@ export default function App() {
 
           <DiagnosticTable
             rows={diagnosticRows}
+            statusCounts={stockDistribution}
+            totalPairs={filteredInv.length}
             search={tableSearch}
             statusFilter={tableStatusFilter}
             sortKey={tableSortKey}

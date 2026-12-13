@@ -216,11 +216,9 @@ export default function InventoryTreemapChart({
     <section className="surface-card" aria-label="Visual 5 Treemap Nilai Persediaan">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            Toys menahan 33% modal stok (USD 99,9K), sementara Art &amp; Crafts paling tipis (12,98 hari)
-          </h3>
+          <h3 className="chart-insight">Komposisi Nilai Persediaan &amp; Stock Cover</h3>
           <p className="chart-subtitle">
-            <span>Visual 5 · Treemap (d3.treemap) · Luas = Inventory Value · Warna = Stock Cover</span>
+            <span>Toys menahan 33% modal stok (USD 99,9K), sementara Art &amp; Crafts paling tipis (12,98 hari)</span>
             <span className="badge badge-warn">Snapshot 30 Sep 2018</span>
           </p>
         </div>

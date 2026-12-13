@@ -150,11 +150,9 @@ export default function StockDistributionChart({
     <section className="surface-card" aria-label="Visual 6 Distribusi Kesehatan Stok">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            Seluruh 77 pasangan stok nol masih aktif terjual (~82 unit/hari), plus 290 pasangan kritis &lt;7 hari
-          </h3>
+          <h3 className="chart-insight">Distribusi Status Kesehatan Stok</h3>
           <p className="chart-subtitle">
-            <span>Visual 6 · Stock Health Distribution Bar · {formatInteger(totalPairs)} pasangan toko–produk</span>
+            <span>Seluruh 77 pasangan stok nol masih aktif terjual (~82 unit/hari), plus 290 pasangan kritis &lt;7 hari</span>
             <span className="badge badge-warn">Snapshot 30 Sep 2018</span>
           </p>
         </div>

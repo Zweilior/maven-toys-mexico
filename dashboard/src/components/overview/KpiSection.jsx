@@ -1,3 +1,12 @@
+import {
+  AlertTriangle,
+  CircleDollarSign,
+  Clock,
+  Layers,
+  Package,
+  Percent,
+  TrendingUp,
+} from 'lucide-react';
 import { TARGETS } from '../../utils/analytics';
 import {
   formatCurrencyCompact,
@@ -7,6 +16,24 @@ import {
   formatNumber,
   formatPercent,
 } from '../../utils/formatters';
+
+const ICON_TONES = {
+  cobalt: { background: '#eff6ff', color: '#2563eb' },
+  emerald: { background: '#ecfdf5', color: '#16a34a' },
+  indigo: { background: '#eef2ff', color: '#4f46e5' },
+  teal: { background: '#f0fdfa', color: '#0d9488' },
+  danger: { background: '#fef2f2', color: '#dc2626' },
+  amber: { background: '#fffbeb', color: '#d97706' },
+  sky: { background: '#f0f9ff', color: '#0284c7' },
+};
+
+function KpiIcon({ icon: Icon, tone }) {
+  return (
+    <span className="kpi-icon" style={ICON_TONES[tone]} aria-hidden="true">
+      <Icon size={16} strokeWidth={1.9} />
+    </span>
+  );
+}
 
 export default function KpiSection({ kpis, hasDimensionFilter }) {
   const hasSales = kpis.salesRowCount > 0;
@@ -27,17 +54,14 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
       <section className="kpi-group" aria-label="Profitability KPIs">
         <div className="section-header">
           <h2 className="section-title">1A. Profitability KPIs (Data Penjualan)</h2>
-          <span className="badge badge-cobalt tabular-nums">
-            {hasSales ? `${kpis.monthCount} bulan aktif · ${formatInteger(kpis.transactions)} transaksi` : '0 transaksi'}
-          </span>
         </div>
 
         <div className="kpi-grid-4">
           {/* KPI 1: Revenue */}
           <article className="kpi-card accent-top">
             <div className="kpi-top">
+              <KpiIcon icon={CircleDollarSign} tone="cobalt" />
               <span className="kpi-name">Revenue</span>
-              <span className="kpi-type-tag">KPI 1 · Hasil</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasSales ? formatCurrencyCompact(kpis.revenue, 2) : '—'}
@@ -68,8 +92,8 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
           {/* KPI 2: Gross Profit */}
           <article className="kpi-card">
             <div className="kpi-top">
+              <KpiIcon icon={TrendingUp} tone="emerald" />
               <span className="kpi-name">Gross Profit</span>
-              <span className="kpi-type-tag">KPI 2 · Hasil</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasSales ? formatCurrencyCompact(kpis.grossProfit, 2) : '—'}
@@ -87,8 +111,8 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
           {/* KPI 3: Gross Profit Margin */}
           <article className="kpi-card">
             <div className="kpi-top">
+              <KpiIcon icon={Percent} tone="indigo" />
               <span className="kpi-name">Gross Profit Margin</span>
-              <span className="kpi-type-tag">KPI 3 · Hasil</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasSales ? formatPercent(kpis.grossProfitMarginPct, 2) : '—'}
@@ -115,8 +139,8 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
           {/* KPI 4: Units Sold */}
           <article className="kpi-card">
             <div className="kpi-top">
+              <KpiIcon icon={Package} tone="teal" />
               <span className="kpi-name">Units Sold</span>
-              <span className="kpi-type-tag">KPI 4 · Pendorong</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasSales ? formatInteger(kpis.unitsSold) : '—'}
@@ -148,8 +172,8 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
           {/* KPI 5: Zero Stock Rate */}
           <article className="kpi-card">
             <div className="kpi-top">
+              <KpiIcon icon={AlertTriangle} tone="danger" />
               <span className="kpi-name">Zero Stock Rate</span>
-              <span className="kpi-type-tag">KPI 5 · Hasil</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasInv ? formatPercent(kpis.zeroStockRatePct, 2) : '—'}
@@ -178,8 +202,8 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
           {/* KPI 6: Stock Cover (Agregat) */}
           <article className="kpi-card">
             <div className="kpi-top">
+              <KpiIcon icon={Clock} tone="amber" />
               <span className="kpi-name">Stock Cover (Agregat)</span>
-              <span className="kpi-type-tag">KPI 6 · Pendorong</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasInv ? formatDays(kpis.stockCoverDays, 2) : '—'}
@@ -210,8 +234,8 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
           {/* KPI 7: Inventory Value */}
           <article className="kpi-card">
             <div className="kpi-top">
+              <KpiIcon icon={Layers} tone="sky" />
               <span className="kpi-name">Inventory Value</span>
-              <span className="kpi-type-tag">KPI 7 · Pendorong</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasInv ? formatCurrencyCompact(kpis.inventoryValue, 2) : '—'}

@@ -23,7 +23,7 @@ export default function TargetLollipopChart({
   const [containerRef, width] = useContainerWidth(560);
   const svgRef = useRef(null);
 
-  const { items, totalEntities, below14Count } = lollipopData;
+  const { items } = lollipopData;
   const hasData = items.length > 0;
 
   useEffect(() => {
@@ -254,16 +254,9 @@ export default function TargetLollipopChart({
     <section className="surface-card" aria-label="Visual 7 Kepatuhan Target Stock Cover">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            14 dari 50 toko gagal target 14 hari — termasuk tipe lokasi Airport (12,7 hari)
-          </h3>
+          <h3 className="chart-insight">Kepatuhan Target Stock Cover</h3>
           <p className="chart-subtitle">
-            <span>
-              Visual 7 · Lollipop Target Compliance ·{' '}
-              {mode === 'store'
-                ? `${below14Count} dari ${totalEntities} toko < 14 hari`
-                : `${totalEntities} tipe lokasi`}
-            </span>
+            <span>14 dari 50 toko gagal target 14 hari — termasuk tipe lokasi Airport (12,7 hari)</span>
           </p>
         </div>
 

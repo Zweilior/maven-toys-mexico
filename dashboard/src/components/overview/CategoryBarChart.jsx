@@ -156,14 +156,7 @@ export default function CategoryBarChart({
     <section className="surface-card" aria-label="Visual 2 Performa Kategori Produk">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            Toys memimpin omzet, tetapi Electronics hampir menyamai laba berkat margin 44,6%
-          </h3>
-          <p className="chart-subtitle">
-            <span>Visual 2 · Horizontal Bar Chart</span>
-            <span>·</span>
-            <span>Klik batang kategori untuk Cross-Filter</span>
-          </p>
+          <h3 className="chart-insight">Performa per Kategori Produk</h3>
         </div>
 
         <div className="chart-controls">
@@ -191,7 +184,9 @@ export default function CategoryBarChart({
       </div>
 
       <div className="chart-footnote">
-        <span>Urutan menurun (descending) berdasarkan metrik terpilih.</span>
+        <span className="chart-insight-note">
+          Toys memimpin omzet, tetapi Electronics hampir menyamai laba berkat margin 44,6%
+        </span>
         {activeCategory !== 'ALL' && (
           <span className="badge badge-cobalt">Cross-Filter: {activeCategory}</span>
         )}

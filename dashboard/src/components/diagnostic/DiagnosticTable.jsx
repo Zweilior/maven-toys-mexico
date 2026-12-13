@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ChevronDown, Search } from 'lucide-react';
 import { STOCK_STATUS_META, STOCK_STATUS_ORDER } from '../../utils/analytics';
 import {
   formatCurrencyFull,
@@ -8,16 +9,10 @@ import {
 } from '../../utils/formatters';
 import EmptyState from '../common/EmptyState';
 
-const SORT_PRESETS = [
-  { key: 'units91d', dir: 'desc', label: 'Units 91d (Tertinggi ↓)' },
-  { key: 'stockCoverDays', dir: 'asc', label: 'Stock Cover (Terendah ↑)' },
-  { key: 'stockOnHand', dir: 'asc', label: 'Stok (Terendah ↑)' },
-  { key: 'inventoryValue', dir: 'desc', label: 'Inventory Value (Tertinggi ↓)' },
-  { key: 'storeName', dir: 'asc', label: 'Nama Toko (A–Z)' },
-];
-
 export default function DiagnosticTable({
   rows,
+  statusCounts = [],
+  totalPairs = 0,
   search,
   statusFilter,
   sortKey,
@@ -29,6 +24,15 @@ export default function DiagnosticTable({
 }) {
   const [pageSize, setPageSize] = useState(25);
   const [requestedPage, setRequestedPage] = useState(1);
+
+  const countByStatus = new Map(statusCounts.map((item) => [item.key, item.count]));
+  const priorityCount =
+    (countByStatus.get('zero_stock') ?? 0) + (countByStatus.get('critical') ?? 0);
+
+  const handleSelectStatus = (nextStatus) => {
+    onStatusFilterChange(nextStatus);
+    setRequestedPage(1);
+  };
 
   const totalRows = rows.length;
   const totalPages = Math.max(1, Math.ceil(totalRows / pageSize));
@@ -51,103 +55,102 @@ export default function DiagnosticTable({
     setRequestedPage(1);
   };
 
-  const sortIndicator = (key) => {
-    if (sortKey !== key) return '';
-    return sortDir === 'asc' ? ' ↑' : ' ↓';
+  const renderSortIcon = (key) => {
+    const isFlipped = sortKey === key && sortDir === 'asc';
+    return (
+      <ChevronDown
+        className={`sort-chevron${isFlipped ? ' flipped' : ''}`}
+        size={13}
+        strokeWidth={2}
+        aria-hidden="true"
+      />
+    );
   };
-
-  const activePresetValue = `${sortKey}|${sortDir}`;
 
   return (
     <section className="surface-card" aria-label="Visual 8 Tabel Prioritas Diagnostik">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            Tabel Prioritas Diagnostik — Aksi Restock SKU–Toko (Snapshot 30 Sep 2018)
-          </h3>
+          <h3 className="chart-insight">Daftar Prioritas Restock SKU–Toko</h3>
           <p className="chart-subtitle">
             <span>
               Default menampilkan pasangan Zero Stock &amp; Kritis (&lt;7 hari) urut permintaan 91 hari tertinggi
             </span>
           </p>
         </div>
-
-        <span className="badge badge-cobalt tabular-nums">
-          {formatInteger(totalRows)} pasangan cocok
-        </span>
       </div>
 
-      {/* Integrated Vessa-style Table Controls */}
+      {/* Status Filter Pills (Reference Style) */}
+      <div className="status-pill-bar" role="group" aria-label="Filter status kesehatan stok">
+        <button
+          type="button"
+          className={`status-filter-pill${statusFilter === 'priority' ? ' active' : ''}`}
+          onClick={() => handleSelectStatus('priority')}
+        >
+          <span>Prioritas</span>
+          <span className="status-pill-count tabular-nums">{formatInteger(priorityCount)}</span>
+        </button>
+
+        <button
+          type="button"
+          className={`status-filter-pill${statusFilter === 'ALL' ? ' active' : ''}`}
+          onClick={() => handleSelectStatus('ALL')}
+        >
+          <span>Semua</span>
+          <span className="status-pill-count tabular-nums">{formatInteger(totalPairs)}</span>
+        </button>
+
+        {STOCK_STATUS_ORDER.map((stKey) => {
+          const meta = STOCK_STATUS_META[stKey];
+          const count = countByStatus.get(stKey) ?? 0;
+          const isActive = statusFilter === stKey;
+          return (
+            <button
+              key={stKey}
+              type="button"
+              className={`status-filter-pill${isActive ? ' active' : ''}`}
+              onClick={() => handleSelectStatus(stKey)}
+            >
+              <span className="status-dot" style={{ backgroundColor: meta.color }} />
+              <span>{meta.badgeLabel}</span>
+              <span className="status-pill-count tabular-nums">{formatInteger(count)}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Table Controls: Page Size on left, Search on right */}
       <div className="table-toolbar">
-        <input
-          type="search"
-          className="filter-input"
-          aria-label="Cari toko, kota, atau produk"
-          placeholder="Cari nama toko, kota, atau produk..."
-          value={search}
-          onChange={(e) => {
-            onSearchChange(e.target.value);
-            setRequestedPage(1);
-          }}
-        />
-
-        <select
-          className="filter-select"
-          aria-label="Filter status kesehatan stok"
-          value={statusFilter}
-          onChange={(e) => {
-            onStatusFilterChange(e.target.value);
-            setRequestedPage(1);
-          }}
-        >
-          <option value="priority">Status: Prioritas (Zero Stock + Kritis &lt;7h)</option>
-          <option value="ALL">Status: Semua Status</option>
-          {STOCK_STATUS_ORDER.map((stKey) => (
-            <option key={stKey} value={stKey}>
-              Status: {STOCK_STATUS_META[stKey].label}
-            </option>
-          ))}
-        </select>
-
-        <select
-          className="filter-select"
-          aria-label="Urutkan tabel"
-          value={
-            SORT_PRESETS.some((p) => `${p.key}|${p.dir}` === activePresetValue)
-              ? activePresetValue
-              : 'custom'
-          }
-          onChange={(e) => {
-            const [k, d] = e.target.value.split('|');
-            if (k && d) {
-              onSortChange(k, d);
+        <div className="table-toolbar-left">
+          <select
+            className="filter-select tabular-nums table-pagesize-select"
+            aria-label="Baris per halaman"
+            value={pageSize}
+            onChange={(e) => {
+              setPageSize(Number(e.target.value));
               setRequestedPage(1);
-            }
-          }}
-        >
-          {SORT_PRESETS.map((p) => (
-            <option key={`${p.key}|${p.dir}`} value={`${p.key}|${p.dir}`}>
-              Urutkan: {p.label}
-            </option>
-          ))}
-          {!SORT_PRESETS.some((p) => `${p.key}|${p.dir}` === activePresetValue) && (
-            <option value="custom">Urutkan: Kolom Pilihan ({sortKey})</option>
-          )}
-        </select>
+            }}
+          >
+            <option value={25}>25 / hal</option>
+            <option value={50}>50 / hal</option>
+            <option value={100}>100 / hal</option>
+          </select>
+        </div>
 
-        <select
-          className="filter-select tabular-nums"
-          aria-label="Baris per halaman"
-          value={pageSize}
-          onChange={(e) => {
-            setPageSize(Number(e.target.value));
-            setRequestedPage(1);
-          }}
-        >
-          <option value={25}>25 / hal</option>
-          <option value={50}>50 / hal</option>
-          <option value={100}>100 / hal</option>
-        </select>
+        <div className="table-search-wrap">
+          <Search className="table-search-icon" size={15} strokeWidth={2} aria-hidden="true" />
+          <input
+            type="search"
+            className="filter-input table-search-input"
+            aria-label="Cari toko, kota, atau produk"
+            placeholder="Cari nama toko, kota, atau produk..."
+            value={search}
+            onChange={(e) => {
+              onSearchChange(e.target.value);
+              setRequestedPage(1);
+            }}
+          />
+        </div>
       </div>
 
       {totalRows === 0 ? (
@@ -163,31 +166,31 @@ export default function DiagnosticTable({
               <thead>
                 <tr>
                   <th className="sortable" onClick={() => handleHeaderSort('storeName')}>
-                    Toko{sortIndicator('storeName')}
+                    <span className="th-sort-content">Toko {renderSortIcon('storeName')}</span>
                   </th>
                   <th className="sortable" onClick={() => handleHeaderSort('city')}>
-                    Kota{sortIndicator('city')}
+                    <span className="th-sort-content">Kota {renderSortIcon('city')}</span>
                   </th>
                   <th className="sortable" onClick={() => handleHeaderSort('productName')}>
-                    Produk{sortIndicator('productName')}
+                    <span className="th-sort-content">Produk {renderSortIcon('productName')}</span>
                   </th>
                   <th className="sortable" onClick={() => handleHeaderSort('category')}>
-                    Kategori{sortIndicator('category')}
+                    <span className="th-sort-content">Kategori {renderSortIcon('category')}</span>
                   </th>
                   <th className="num sortable" onClick={() => handleHeaderSort('stockOnHand')}>
-                    Stok{sortIndicator('stockOnHand')}
+                    <span className="th-sort-content num">Stok {renderSortIcon('stockOnHand')}</span>
                   </th>
                   <th className="num sortable" onClick={() => handleHeaderSort('units91d')}>
-                    Units 91d{sortIndicator('units91d')}
+                    <span className="th-sort-content num">Units 91d {renderSortIcon('units91d')}</span>
                   </th>
                   <th className="num sortable" onClick={() => handleHeaderSort('avgDailyUnits91d')}>
-                    Avg/Hari{sortIndicator('avgDailyUnits91d')}
+                    <span className="th-sort-content num">Avg/Hari {renderSortIcon('avgDailyUnits91d')}</span>
                   </th>
                   <th className="num sortable" onClick={() => handleHeaderSort('stockCoverDays')}>
-                    Stock Cover{sortIndicator('stockCoverDays')}
+                    <span className="th-sort-content num">Stock Cover {renderSortIcon('stockCoverDays')}</span>
                   </th>
                   <th className="num sortable" onClick={() => handleHeaderSort('inventoryValue')}>
-                    Inv. Value{sortIndicator('inventoryValue')}
+                    <span className="th-sort-content num">Inv. Value {renderSortIcon('inventoryValue')}</span>
                   </th>
                   <th>Status</th>
                 </tr>

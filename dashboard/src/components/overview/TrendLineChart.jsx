@@ -432,7 +432,14 @@ export default function TrendLineChart({
     }
   }, [allSeries, startMonth, endMonth, width, onPeriodChange]);
 
-  const insightTitle =
+  const chartTitle =
+    mode === 'margin'
+      ? 'Tren Gross Profit Margin Bulanan'
+      : mode === 'units'
+        ? 'Tren Volume Penjualan Bulanan'
+        : 'Tren Revenue & Gross Profit Bulanan';
+
+  const insightSubtitle =
     mode === 'margin'
       ? 'Gross Profit Margin turun dari 29,5% (2017) ke 26,2% pada Jan–Sep 2018'
       : mode === 'units'
@@ -443,12 +450,7 @@ export default function TrendLineChart({
     <section className="surface-card" aria-label="Visual 1 Tren Bulanan">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">{insightTitle}</h3>
-          <p className="chart-subtitle">
-            <span>Visual 1 · Multi-Series Line Chart + D3 Brush</span>
-            <span>·</span>
-            <span>Sumbu X: Year_Month ({visibleSeries.length} bulan)</span>
-          </p>
+          <h3 className="chart-insight">{chartTitle}</h3>
         </div>
 
         <div className="chart-controls">
@@ -519,7 +521,7 @@ export default function TrendLineChart({
             </span>
           )}
         </div>
-        <span>Tarik area D3 Brush untuk menyaring filter Periode.</span>
+        <span className="chart-insight-note">{insightSubtitle}</span>
       </div>
     </section>
   );

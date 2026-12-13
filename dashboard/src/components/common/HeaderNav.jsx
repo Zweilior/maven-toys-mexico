@@ -1,7 +1,7 @@
 const TABS = [
-  { id: 'overview', label: '1. Executive Overview' },
-  { id: 'analytical', label: '2. Analytical View' },
-  { id: 'diagnostic', label: '3. Detail & Diagnostic' },
+  { id: 'overview', label: 'Executive Overview' },
+  { id: 'analytical', label: 'Analytical View' },
+  { id: 'diagnostic', label: 'Detail & Diagnostic' },
 ];
 
 export default function HeaderNav({ activeTab, onChangeTab }) {
@@ -38,11 +38,6 @@ export default function HeaderNav({ activeTab, onChangeTab }) {
           );
         })}
       </nav>
-
-      <div className="header-meta">
-        <span className="badge badge-cobalt">Sales: Jan 2017 – Sep 2018</span>
-        <span className="badge badge-warn">Snapshot Stok: 30 Sep 2018</span>
-      </div>
     </header>
   );
 }

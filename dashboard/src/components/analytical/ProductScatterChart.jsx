@@ -235,13 +235,11 @@ export default function ProductScatterChart({
     <section className="surface-card" aria-label="Visual 4 Portofolio 35 Produk">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">
-            Colorbuds menyumbang 21% laba (margin 53,4%), sedangkan Lego Bricks beromzet #1 namun bermargin 12,5%
-          </h3>
+          <h3 className="chart-insight">Portofolio Produk: Revenue vs Margin</h3>
           <p className="chart-subtitle">
-            <span>Visual 4 · Scatter / Bubble Quadrant ({points.length} Produk)</span>
-            <span>·</span>
-            <span>Ukuran = Units Sold</span>
+            <span>
+              Colorbuds menyumbang 21% laba (margin 53,4%), sedangkan Lego Bricks beromzet #1 namun bermargin 12,5%
+            </span>
           </p>
         </div>
 
