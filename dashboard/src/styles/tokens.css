@@ -1,0 +1,87 @@
+/* Design System Tokens — Cobalt Blue (Vessa-inspired Light Minimalist UI) */
+:root {
+  /* Surfaces */
+  --bg-canvas: #f5f6f8;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-muted: #f1f3f7;
+  --bg-pill-track: #eef0f5;
+
+  /* Borders */
+  --border-subtle: #e6e8ee;
+  --border-default: #d7dce5;
+  --border-strong: #cbd5e1;
+
+  /* Typography */
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-faint: #94a3b8;
+
+  /* Brand Accent — Cobalt Blue */
+  --cobalt-50: #eff6ff;
+  --cobalt-100: #dbeafe;
+  --cobalt-200: #bfdbfe;
+  --cobalt-400: #60a5fa;
+  --cobalt-500: #3b82f6;
+  --cobalt-600: #2563eb;
+  --cobalt-700: #1d4ed8;
+  --cobalt-800: #1e40af;
+
+  /* Active Pill Ink (Vessa top nav dark pill) */
+  --ink-900: #18181b;
+  --ink-800: #27272a;
+
+  /* Semantic Status (Colorblind-safe + high contrast) */
+  --ok-text: #15803d;
+  --ok-fill: #16a34a;
+  --ok-bg: #ecfdf5;
+  --ok-border: #bbf7d0;
+
+  --warn-text: #b45309;
+  --warn-fill: #d97706;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+
+  --danger-text: #b91c1c;
+  --danger-fill: #dc2626;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+
+  --overstock-text: #0369a1;
+  --overstock-fill: #0284c7;
+  --overstock-bg: #f0f9ff;
+  --overstock-border: #bae6fd;
+
+  --neutral-text: #475569;
+  --neutral-fill: #94a3b8;
+  --neutral-bg: #f1f5f9;
+  --neutral-border: #cbd5e1;
+
+  /* Category Palette (Colorblind-safe harmonized with Cobalt Blue) */
+  --cat-toys: #2563eb;
+  --cat-electronics: #0d9488;
+  --cat-art: #d97706;
+  --cat-games: #7c3aed;
+  --cat-sports: #e11d48;
+
+  /* Radii */
+  --radius-card: 18px;
+  --radius-kpi: 14px;
+  --radius-control: 10px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.03);
+  --shadow-card-hover: 0 4px 12px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  --shadow-tooltip: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
+  --shadow-pill: 0 1px 3px rgba(15, 23, 42, 0.08);
+
+  /* Font Stacks */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Transitions */
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
