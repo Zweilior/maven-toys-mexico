@@ -566,9 +566,9 @@
 }
 
 .kpi-value {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   line-height: 1.15;
 }

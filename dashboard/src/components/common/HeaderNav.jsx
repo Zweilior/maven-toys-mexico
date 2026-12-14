@@ -1,7 +1,7 @@
 const TABS = [
-  { id: 'overview', label: 'Executive Overview' },
+  { id: 'overview', label: 'Overview' },
   { id: 'analytical', label: 'Analytical View' },
-  { id: 'diagnostic', label: 'Detail & Diagnostic' },
+  { id: 'diagnostic', label: 'Diagnostic' },
 ];
 
 export default function HeaderNav({ activeTab, onChangeTab }) {
