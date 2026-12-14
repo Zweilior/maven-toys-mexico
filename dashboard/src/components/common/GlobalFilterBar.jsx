@@ -5,6 +5,7 @@ export default function GlobalFilterBar({
   options,
   availableStores,
   storeMap,
+  isPeriodApplicable = true,
   drillSelectedParent,
   tableStatusFilter,
   hasActiveFilters,
@@ -47,38 +48,49 @@ export default function GlobalFilterBar({
       <div className="filter-grid">
         {/* 1. Periode (Year_Month) */}
         <div className="filter-field">
-          <label className="filter-label" htmlFor="filter-start-month">
-            Periode <span className="period-star">*</span>
+          <label className="filter-label" htmlFor={isPeriodApplicable ? 'filter-start-month' : undefined}>
+            Periode{!isPeriodApplicable && <span className="period-locked-tag">(Nonaktif)</span>}
           </label>
-          <div className="period-pair">
-            <select
-              id="filter-start-month"
-              aria-label="Bulan Awal Periode"
-              className={`filter-select tabular-nums${isPeriodCustom ? ' is-filtered' : ''}`}
-              value={startMonth}
-              onChange={(e) => handleStartChange(e.target.value)}
+          {isPeriodApplicable ? (
+            <div className="period-pair">
+              <select
+                id="filter-start-month"
+                aria-label="Bulan Awal Periode"
+                className={`filter-select tabular-nums${isPeriodCustom ? ' is-filtered' : ''}`}
+                value={startMonth}
+                onChange={(e) => handleStartChange(e.target.value)}
+              >
+                {months.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+              <span className="period-sep">s.d.</span>
+              <select
+                id="filter-end-month"
+                aria-label="Bulan Akhir Periode"
+                className={`filter-select tabular-nums${isPeriodCustom ? ' is-filtered' : ''}`}
+                value={endMonth}
+                onChange={(e) => handleEndChange(e.target.value)}
+              >
+                {months.map((m) => (
+                  <option key={m} value={m}>
+                    {m}
+                  </option>
+                ))}
+              </select>
+            </div>
+          ) : (
+            <div
+              className="period-locked"
+              aria-disabled="true"
+              title="Tab Detail & Diagnostic hanya menampilkan data stok per Snapshot 30 Sep 2018 sehingga filter periode tidak berlaku."
             >
-              {months.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-            <span className="period-sep">s.d.</span>
-            <select
-              id="filter-end-month"
-              aria-label="Bulan Akhir Periode"
-              className={`filter-select tabular-nums${isPeriodCustom ? ' is-filtered' : ''}`}
-              value={endMonth}
-              onChange={(e) => handleEndChange(e.target.value)}
-            >
-              {months.map((m) => (
-                <option key={m} value={m}>
-                  {m}
-                </option>
-              ))}
-            </select>
-          </div>
+              <span className="period-locked-dot" aria-hidden="true" />
+              <span>Snapshot 30 Sep 2018</span>
+            </div>
+          )}
         </div>
 
         {/* 2. Kota */}
@@ -181,24 +193,28 @@ export default function GlobalFilterBar({
       <div className="filter-footer">
         <div className="active-chips">
           <span className="chips-label">Filter Aktif:</span>
-          <span className={`filter-chip tabular-nums${isPeriodCustom ? '' : ' neutral'}`}>
-            Periode: {startMonth} s.d. {endMonth} ({selectedMonthCount} bln)
-            {isPeriodCustom && (
-              <button
-                type="button"
-                className="chip-remove"
-                aria-label="Reset periode"
-                onClick={() =>
-                  onUpdateFilter({
-                    startMonth: months[0],
-                    endMonth: months[months.length - 1],
-                  })
-                }
-              >
-                ×
-              </button>
-            )}
-          </span>
+          {isPeriodApplicable ? (
+            <span className={`filter-chip tabular-nums${isPeriodCustom ? '' : ' neutral'}`}>
+              Periode: {startMonth} s.d. {endMonth} ({selectedMonthCount} bln)
+              {isPeriodCustom && (
+                <button
+                  type="button"
+                  className="chip-remove"
+                  aria-label="Reset periode"
+                  onClick={() =>
+                    onUpdateFilter({
+                      startMonth: months[0],
+                      endMonth: months[months.length - 1],
+                    })
+                  }
+                >
+                  ×
+                </button>
+              )}
+            </span>
+          ) : (
+            <span className="filter-chip neutral">Periode: Snapshot 30 Sep 2018 (Tetap)</span>
+          )}
 
           {city !== 'ALL' && (
             <span className="filter-chip">
@@ -290,16 +306,6 @@ export default function GlobalFilterBar({
           {!hasActiveFilters && (
             <span className="filter-chip neutral">Cross-Filter / Drill-Down: Tidak ada</span>
           )}
-        </div>
-
-        <div className="snapshot-note">
-          <span className="period-star" style={{ color: 'var(--cobalt-600)', fontWeight: 700 }}>
-            *
-          </span>
-          <span>
-            Filter <strong>Periode</strong> hanya memengaruhi <em>Profitability</em>.{' '}
-            <em>Stock Availability</em> selalu memakai <strong>Snapshot 30 Sep 2018</strong>.
-          </span>
         </div>
       </div>
     </section>

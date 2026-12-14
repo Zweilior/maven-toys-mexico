@@ -250,7 +250,7 @@ export default function ProductScatterChart({
               className={`pill-toggle-btn${refMode === 'target' ? ' active' : ''}`}
               onClick={() => onRefModeChange('target')}
             >
-              Garis: Target 29,5%
+              Target
             </button>
             <button
               type="button"

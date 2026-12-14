@@ -345,6 +345,7 @@ export default function App() {
         options={dataset.options}
         availableStores={availableStores}
         storeMap={dataset.storeMap}
+        isPeriodApplicable={activeTab !== 'diagnostic'}
         drillSelectedParent={drillSelectedParent}
         tableStatusFilter={tableStatusFilter}
         hasActiveFilters={hasActiveFilters}
@@ -462,7 +463,6 @@ export default function App() {
             <div>
               <h1>Detail &amp; Diagnostic</h1>
             </div>
-            <span className="badge badge-warn">Snapshot 30 Sep 2018</span>
           </div>
 
           <div className="chart-grid-equal">
