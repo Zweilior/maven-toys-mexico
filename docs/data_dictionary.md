@@ -69,9 +69,9 @@ Satu baris = satu toko, satu produk, kondisi stok per 30 September 2018.
 | Is_Zero_Stock | 1 kalau stok 0, selain itu 0 |
 | Inventory_Value | Stock_On_Hand x biaya produk (USD) |
 | Retail_Value | Stock_On_Hand x harga jual (USD) |
-| Units_90d | Unit terjual dalam 90 hari terakhir (3 Juli sampai 30 September 2018) |
-| Avg_Daily_Units_90d | Units_90d dibagi 90 |
-| Stock_Cover_Days | Stock_On_Hand dibagi Avg_Daily_Units_90d, artinya stok cukup untuk berapa hari. Kosong kalau tidak ada penjualan 90 hari terakhir (93 baris) |
+| Units_91d | Unit terjual dalam 91 hari terakhir (2 Juli sampai 30 September 2018) |
+| Avg_Daily_Units_91d | Units_91d dibagi 91 |
+| Stock_Cover_Days | Stock_On_Hand dibagi Avg_Daily_Units_91d, artinya stok cukup untuk berapa hari. Kosong kalau tidak ada penjualan 91 hari terakhir (91 baris) |
 
 ### Tabel dimensi
 

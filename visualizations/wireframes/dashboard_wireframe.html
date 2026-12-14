@@ -3,16 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wireframe Dashboard — Maven Toys Mexico (Elsya)</title>
+  <title>Wireframe Dashboard v2 (3 Tab) — Maven Toys Mexico</title>
   <style>
     :root {
       --bg: #f6f7f9;
       --surface: #ffffff;
+      --surface-alt: #fafbfc;
       --border: #cbd5e1;
       --dashed: #94a3b8;
       --text: #0f172a;
       --muted: #475569;
       --accent: #1d4ed8;
+      --accent-bg: #eff6ff;
+      --ok: #15803d;
+      --ok-bg: #dcfce7;
       --warn: #b45309;
       --warn-bg: #fef3c7;
       --danger: #b91c1c;
@@ -43,9 +47,13 @@
       border: 1px solid var(--border);
       color: var(--muted);
       background: #f8fafc;
+      white-space: nowrap;
     }
+    .tag-accent { border-color: #93c5fd; background: var(--accent-bg); color: var(--accent); }
+    .tag-ok { border-color: #86efac; background: var(--ok-bg); color: var(--ok); }
     .tag-warn { border-color: #f59e0b; background: var(--warn-bg); color: var(--warn); }
     .tag-danger { border-color: #ef4444; background: var(--danger-bg); color: var(--danger); }
+
     header {
       display: flex;
       flex-wrap: wrap;
@@ -54,15 +62,69 @@
       gap: 12px;
     }
     header h1 { margin: 0; font-size: 18px; }
-    header p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+    header p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
+
+    .tab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 7px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .mode-btn {
+      padding: 6px 10px;
+      border: 1px dashed var(--dashed);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .mode-btn.active {
+      border-style: solid;
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+
     .filters {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
       gap: 10px;
       align-items: end;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
     }
-    .filter-item label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-    .fake-select, .fake-btn {
+    .filter-item label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .fake-select, .fake-btn, .fake-input {
       width: 100%;
       padding: 7px 10px;
       border: 1px dashed var(--dashed);
@@ -79,14 +141,48 @@
       text-align: center;
       cursor: default;
     }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .tab-panel { display: none; gap: 16px; }
+    .tab-panel.active { display: grid; }
+    .show-all .tab-panel { display: grid; }
+    .tab-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      border-left: 4px solid var(--accent);
+      font-size: 12px;
+    }
+
     .section-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
       margin-bottom: 10px;
     }
-    .section-head h2 { margin: 0; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .section-head h2 {
+      margin: 0;
+      font-size: 13.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
     .kpi-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
     .kpi-card {
@@ -95,52 +191,107 @@
       padding: 12px;
       background: #fcfcfd;
     }
-    .kpi-label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; gap: 6px; }
-    .kpi-value { font-size: 22px; font-weight: 700; margin: 6px 0 2px; }
+    .kpi-label { font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .kpi-value { font-size: 21px; font-weight: 700; margin: 6px 0 3px; }
     .kpi-sub { font-size: 11px; color: var(--muted); }
+    .kpi-target { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
     .chart-grid-2 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
     .chart-grid-eq { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .chart-slot {
       border: 1.5px dashed var(--dashed);
       border-radius: 6px;
       padding: 12px;
-      min-height: 220px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: #fafbfc;
+      background: var(--surface-alt);
+      gap: 8px;
     }
-    .chart-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .chart-desc { font-size: 12px; color: var(--muted); }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .chart-insight { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+    .chart-desc { font-size: 11.5px; color: var(--muted); }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 4px; }
+    .pill {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .pill.active {
+      border-color: var(--accent);
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .breadcrumb {
+      font-size: 11.5px;
+      color: var(--muted);
+      padding: 4px 8px;
+      background: #f1f5f9;
+      border-radius: 4px;
+      display: inline-block;
+    }
     .sketch {
       flex: 1;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 10px 0;
+      margin: 4px 0;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 8px; }
-    th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+    .table-controls {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 8px;
+      margin: 4px 0;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 4px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 6px 8px; text-align: left; white-space: nowrap; }
     th { font-size: 11px; color: var(--muted); background: #f8fafc; }
+    .num { text-align: right; }
+
     .ux-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; font-size: 12px; }
     .ux-notes ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+
     @media (max-width: 960px) {
-      .kpi-grid-4, .kpi-grid-3, .chart-grid-2, .chart-grid-eq { grid-template-columns: 1fr; }
+      .kpi-grid-4, .kpi-grid-3, .chart-grid-2, .chart-grid-eq, .table-controls { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <main class="canvas">
-    <!-- ZONA 1: HEADER & GLOBAL FILTER -->
+  <main class="canvas" id="wireframeRoot">
+    <!-- ZONA PERSISTEN: HEADER, NAVIGASI 3 TAB & GLOBAL FILTER -->
     <section class="wire-box">
       <header>
         <div>
           <h1>Maven Toys Mexico — Sales &amp; Inventory Dashboard</h1>
-          <p>Wireframe Low-Fidelity (UX Designer: Elsya) • Sumber data: <code>data/final/</code> (Jan 2017 – Sep 2018)</p>
+          <p>
+            Wireframe Low-Fidelity v2 (3 Tab · React + D3.js v7) • Acuan: <code>docs/visualization_plan.md</code> &amp; <code>docs/business_understanding.md</code> • Data: <code>data/final/</code> (Jan 2017 – Sep 2018)
+          </p>
         </div>
-        <span class="tag">Layout: Desktop 1280px &amp; Responsive Stack</span>
+        <span class="tag tag-accent">Single Global State · Desktop 1280px &amp; Responsive</span>
       </header>
-      <div class="filters" style="margin-top: 12px;">
+
+      <nav class="tab-bar" aria-label="Navigasi Tab Dashboard">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="tab-overview">1. Executive Overview</button>
+          <button class="tab-btn" type="button" data-tab="tab-analytical">2. Analytical View</button>
+          <button class="tab-btn" type="button" data-tab="tab-diagnostic">3. Detail &amp; Diagnostic</button>
+        </div>
+        <button class="mode-btn" type="button" id="toggleAllBtn">Tampilkan Semua Tab (Mode Review / Cetak)</button>
+      </nav>
+
+      <div class="filters">
         <div class="filter-item">
           <label>Periode (Year_Month) *</label>
           <div class="fake-select">2017-01 s.d. 2018-09</div>
@@ -155,7 +306,7 @@
         </div>
         <div class="filter-item">
           <label>Toko (Store_Name)</label>
-          <div class="fake-select">Semua Toko (50)</div>
+          <div class="fake-select">Semua Toko (50 · dinamis)</div>
         </div>
         <div class="filter-item">
           <label>Kategori (Product_Category)</label>
@@ -166,234 +317,589 @@
           <div class="fake-btn">Reset Filter</div>
         </div>
       </div>
-      <p style="margin: 8px 0 0; font-size: 11px; color: var(--muted);">
-        *Catatan UX: Filter <strong>Periode</strong> hanya memengaruhi komponen <em>Profitability</em> (<code>fact_sales_monthly</code>). Bagian <em>Stock Availability</em> memakai foto stok per <strong>30 September 2018</strong> (<code>fact_inventory_snapshot</code>).
-      </p>
-    </section>
 
-    <!-- ZONA 2: KPI SUMMARY CARDS (7 KPI) -->
-    <section class="wire-box">
-      <div class="section-head">
-        <h2>1. Profitability KPIs (Data Penjualan)</h2>
-        <span class="tag">Angka acuan: data_transformation.md</span>
-      </div>
-      <div class="kpi-grid-4">
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Revenue</span><span class="tag">KPI 1</span></div>
-          <div class="kpi-value">USD 14,44M</div>
-          <div class="kpi-sub">Total: USD 14.444.572,35</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Gross Profit</span><span class="tag">KPI 2</span></div>
-          <div class="kpi-value">USD 4,01M</div>
-          <div class="kpi-sub">Total: USD 4.014.029,00</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Gross Profit Margin</span><span class="tag">KPI 3</span></div>
-          <div class="kpi-value">27,79%</div>
-          <div class="kpi-sub">Rumus: Total Profit / Total Revenue</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Units Sold</span><span class="tag">KPI 4</span></div>
-          <div class="kpi-value">1.090.565</div>
-          <div class="kpi-sub">Dari 829.262 transaksi</div>
-        </div>
-      </div>
-
-      <div class="section-head" style="margin-top: 14px;">
-        <h2>2. Stock Availability KPIs</h2>
-        <span class="tag tag-warn">Snapshot 30 Sep 2018</span>
-      </div>
-      <div class="kpi-grid-3">
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Zero Stock Rate</span><span class="tag tag-danger">KPI 5</span></div>
-          <div class="kpi-value">4,83%</div>
-          <div class="kpi-sub">77 dari 1.593 kombinasi toko-produk</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Stock Cover (Agregat)</span><span class="tag">KPI 6</span></div>
-          <div class="kpi-value">16,53 hari</div>
-          <div class="kpi-sub">Target ≥20 hari · Basis penjualan 91 hari</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label"><span>Inventory Value</span><span class="tag">KPI 7</span></div>
-          <div class="kpi-value">USD 300,21K</div>
-          <div class="kpi-sub">Total: USD 300.209,58 (at cost)</div>
-        </div>
-      </div>
-      <p style="margin: 10px 0 0; font-size: 11px; color: var(--muted);">
-        Catatan: Angka yang ditampilkan pada wireframe merupakan angka acuan seluruh dataset sebelum filter diterapkan.
-        Pada dashboard aktual, KPI Profitability dihitung ulang mengikuti filter periode, kota, lokasi, toko, dan kategori.
-        KPI Stock Availability dihitung ulang mengikuti filter kota, lokasi, toko, dan kategori, tetapi tetap menggunakan
-        snapshot stok per 30 September 2018.
-      </p>
-    </section>
-
-    <!-- ZONA 3A: VISUALISASI PROFITABILITY -->
-    <section class="wire-box">
-      <div class="section-head">
-        <h2>3. Visualisasi Profitability Analysis</h2>
-        <span class="tag">Interaksi: Hover Tooltip + Click-to-Filter</span>
-      </div>
-      <div class="chart-grid-2">
-        <div class="chart-slot">
-          <div>
-            <div class="chart-title">Line Chart — Tren Bulanan Revenue (&amp; Gross Profit)</div>
-            <div class="chart-desc">Sumbu X: <code>Year_Month</code> (21 bulan) • Sumbu Y: USD • Tooltip: Revenue, Profit, Margin %</div>
-          </div>
-          <div class="sketch">
-            <svg viewBox="0 0 360 90" width="100%" height="90" aria-label="Wireframe Line Chart">
-              <line x1="20" y1="75" x2="345" y2="75" stroke="#94a3b8" stroke-width="1.5" />
-              <line x1="20" y1="10" x2="20" y2="75" stroke="#94a3b8" stroke-width="1.5" />
-              <polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="25,62 65,55 105,58 145,42 185,46 225,28 265,34 305,18 340,22" />
-              <polyline fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3" points="25,68 65,64 105,66 145,56 185,58 225,48 265,52 305,40 340,44" />
-            </svg>
-          </div>
-          <div class="chart-desc">Legenda: Garis penuh = Revenue • Garis putus = Gross Profit</div>
-        </div>
-
-        <div class="chart-slot">
-          <div>
-            <div class="chart-title">Bar Chart — Gross Profit &amp; Units Sold per Kategori</div>
-            <div class="chart-desc">Toggle metrik: <code>Gross Profit</code> / <code>Units Sold</code> • Klik bar untuk memfilter dashboard</div>
-          </div>
-          <div class="sketch">
-            <svg viewBox="0 0 260 90" width="100%" height="90" aria-label="Wireframe Bar Chart Kategori">
-              <rect x="65" y="10" width="175" height="12" fill="#cbd5e1" />
-              <rect x="65" y="27" width="140" height="12" fill="#cbd5e1" />
-              <rect x="65" y="44" width="110" height="12" fill="#cbd5e1" />
-              <rect x="65" y="61" width="82" height="12" fill="#cbd5e1" />
-              <rect x="65" y="78" width="55" height="12" fill="#cbd5e1" />
-              <text x="4" y="20" font-size="9" fill="#475569">Toys</text>
-              <text x="4" y="37" font-size="9" fill="#475569">Art &amp; Crafts</text>
-              <text x="4" y="54" font-size="9" fill="#475569">Games</text>
-              <text x="4" y="71" font-size="9" fill="#475569">Electronics</text>
-              <text x="4" y="88" font-size="9" fill="#475569">Sports</text>
-            </svg>
-          </div>
-          <div class="chart-desc">Urutan: Descending agar kategori kontributor terbesar langsung terlihat</div>
-        </div>
-      </div>
-
-      <div class="chart-slot" style="margin-top: 12px; min-height: 150px;">
-        <div>
-          <div class="chart-title">Bar Chart — Top / Bottom Toko berdasarkan Units Sold &amp; Gross Profit</div>
-          <div class="chart-desc">Menampilkan Top 10 toko (atau perbandingan tipe lokasi: Downtown, Commercial, Residential, Airport)</div>
-        </div>
-        <div class="chart-desc" style="margin-top: 16px;">[Slot Horizontal/Vertical Bar Chart + Tooltip nama toko, kota, transaksi, margin %]</div>
+      <div class="chip-row">
+        <strong>Filter Aktif:</strong>
+        <span class="tag">Periode: 2017-01 s.d. 2018-09 (21 bln)</span>
+        <span class="tag">Cross-Filter / Drill-Down: Tidak ada</span>
+        <span>• *Catatan UX: Filter <strong>Periode</strong> hanya memengaruhi komponen <em>Profitability</em> (<code>fact_sales_monthly</code>). Komponen <em>Stock Availability</em> selalu memakai <strong>Snapshot 30 Sep 2018</strong> (<code>fact_inventory_snapshot</code>).</span>
       </div>
     </section>
 
-    <!-- ZONA 3B: VISUALISASI STOCK AVAILABILITY -->
-    <section class="wire-box">
-      <div class="section-head">
-        <h2>4. Visualisasi Stock Availability Analysis</h2>
-        <span class="tag tag-warn">Snapshot 30 Sep 2018</span>
+    <!-- ================================================================ -->
+    <!-- TAB 1: EXECUTIVE OVERVIEW                                        -->
+    <!-- ================================================================ -->
+    <div class="tab-panel active" id="tab-overview">
+      <div class="tab-banner">
+        <span><strong>TAB 1 — EXECUTIVE OVERVIEW</strong> · KPI Strategis &amp; Tren Utama (Menjawab BQ #1, #2, #3 &amp; Target 1–3)</span>
+        <span class="tag">Persona Utama: Regional / Operations Manager</span>
       </div>
-      <div class="chart-grid-eq">
-        <div class="chart-slot">
-          <div>
-            <div class="chart-title">Bar Chart — Inventory Value per Kategori / Kota</div>
-            <div class="chart-desc">Sumbu: <code>Product_Category</code> atau <code>Store_City</code> • Nilai: <code>Inventory_Value</code> (USD)</div>
-          </div>
-          <div class="sketch">
-            <svg viewBox="0 0 260 90" width="100%" height="90" aria-label="Wireframe Bar Chart Inventory">
-              <rect x="20" y="18" width="32" height="58" fill="#cbd5e1" />
-              <rect x="68" y="30" width="32" height="46" fill="#cbd5e1" />
-              <rect x="116" y="40" width="32" height="36" fill="#cbd5e1" />
-              <rect x="164" y="50" width="32" height="26" fill="#cbd5e1" />
-              <rect x="212" y="58" width="32" height="18" fill="#cbd5e1" />
-              <line x1="10" y1="76" x2="250" y2="76" stroke="#94a3b8" stroke-width="1.5" />
-            </svg>
-          </div>
-          <div class="chart-desc">Tooltip menampilkan Inventory Value, total Stock_On_Hand, dan Stock Cover agregat</div>
-        </div>
 
-        <div class="chart-slot">
-          <div>
-            <div class="chart-title">Tabel Prioritas — Risiko Stok (Zero Stock & Low Cover)</div>
-            <div class="chart-desc">
-              Menampilkan kombinasi toko-produk dengan stok nol (77 kombinasi)
-              atau Stock Cover di bawah 7 hari. Low Cover hanya berlaku untuk
-              pasangan yang memiliki penjualan selama 91 hari terakhir.
+      <!-- 7 KPI SUMMARY CARDS -->
+      <section class="wire-box">
+        <div class="section-head">
+          <h2>1A. Profitability KPIs (Data Penjualan)</h2>
+          <span class="tag">Angka acuan penuh: data_transformation.md</span>
+        </div>
+        <div class="kpi-grid-4">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Revenue</span><span class="tag">KPI 1 · Hasil</span></div>
+            <div class="kpi-value">USD 14,44M</div>
+            <div class="kpi-sub">Total: USD 14.444.572,35</div>
+            <div class="kpi-target">
+              <span class="tag tag-ok">Jan–Sep 2018: USD 773,6K/bln</span>
+              <span class="kpi-sub">Target ≥ 773,6K/bln</span>
             </div>
-            <div class="chart-desc">Fokus pada 77 kombinasi stok = 0 yang masih memiliki penjualan selama 91 hari terakhir</div>
           </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Gross Profit</span><span class="tag">KPI 2 · Hasil</span></div>
+            <div class="kpi-value">USD 4,01M</div>
+            <div class="kpi-sub">Total: USD 4.014.029,00</div>
+            <div class="kpi-target">
+              <span class="kpi-sub">YoY Jan–Sep 2018: +16,0% vs Rev +30,9%</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Gross Profit Margin</span><span class="tag">KPI 3 · Hasil</span></div>
+            <div class="kpi-value">27,79%</div>
+            <div class="kpi-sub">Rumus: Total Profit / Total Revenue</div>
+            <div class="kpi-target">
+              <span class="tag tag-warn">Target ≥ 29,5%</span>
+              <span class="kpi-sub">Jan–Sep 2018: 26,20%</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Units Sold</span><span class="tag">KPI 4 · Pendorong</span></div>
+            <div class="kpi-value">1.090.565</div>
+            <div class="kpi-sub">Dari 829.262 transaksi</div>
+            <div class="kpi-target">
+              <span class="kpi-sub">Penopang volume &amp; stabilitas omzet</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-top: 14px;">
+          <h2>1B. Stock Availability KPIs</h2>
+          <span class="tag tag-warn">Snapshot 30 Sep 2018 · Tidak dipengaruhi filter periode</span>
+        </div>
+        <div class="kpi-grid-3">
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Zero Stock Rate</span><span class="tag tag-danger">KPI 5 · Hasil</span></div>
+            <div class="kpi-value">4,83%</div>
+            <div class="kpi-sub">77 dari 1.593 pasangan · ~82 unit/hari demand aktif</div>
+            <div class="kpi-target">
+              <span class="tag tag-danger">Target ≤ 2,7%</span>
+              <span class="kpi-sub">Belum tercapai</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Stock Cover (Agregat)</span><span class="tag">KPI 6 · Pendorong</span></div>
+            <div class="kpi-value">16,53 hari</div>
+            <div class="kpi-sub">36 dari 50 toko ≥ 14 hari · Basis penjualan 91 hari</div>
+            <div class="kpi-target">
+              <span class="tag tag-warn">Target ≥ 20 hari</span>
+              <span class="kpi-sub">Airport: 12,7 hari</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span>Inventory Value</span><span class="tag">KPI 7 · Pendorong</span></div>
+            <div class="kpi-value">USD 300,21K</div>
+            <div class="kpi-sub">Total: USD 300.209,58 (at cost)</div>
+            <div class="kpi-target">
+              <span class="kpi-sub">Alokasi modal di 29.742 unit stok</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL 1 & VISUAL 2 -->
+      <section class="wire-box">
+        <div class="section-head">
+          <h2>1C. Visualisasi Ringkasan Eksekutif</h2>
+          <span class="tag">Interaksi: D3 Brush · Toggle Mode · Cross-Filter · Tooltip</span>
+        </div>
+        <div class="chart-grid-2">
+          <!-- VISUAL 1 -->
+          <div class="chart-slot">
+            <div class="chart-header">
+              <div>
+                <div class="chart-insight">Pendapatan memuncak pada Des 2017 &amp; Mar 2018, namun margin turun ke 26,2% pada 2018</div>
+                <div class="chart-desc">Visual 1 • Multi-Series Line Chart + D3 Brush • Sumbu X: <code>Year_Month</code> (21 bulan)</div>
+              </div>
+              <div class="pill-group" aria-label="Toggle mode Line Chart">
+                <span class="pill active">Revenue &amp; Profit</span>
+                <span class="pill">Margin %</span>
+                <span class="pill">Units Sold</span>
+              </div>
+            </div>
+            <div class="sketch">
+              <svg viewBox="0 0 420 120" width="100%" height="120" aria-label="Wireframe Line Chart dan D3 Brush">
+                <!-- Area brush -->
+                <rect x="200" y="10" width="145" height="75" fill="#dbeafe" opacity="0.45" stroke="#1d4ed8" stroke-dasharray="3 2" />
+                <text x="272" y="22" font-size="8.5" text-anchor="middle" fill="#1d4ed8" font-weight="600">D3 Brush: Pilih Rentang Bulan</text>
+                <!-- Target line -->
+                <line x1="25" y1="32" x2="400" y2="32" stroke="#b45309" stroke-width="1" stroke-dasharray="4 3" />
+                <text x="398" y="29" font-size="8" text-anchor="end" fill="#b45309">Target USD 773,6K/bln (atau 29,5% di mode Margin)</text>
+                <!-- Axes -->
+                <line x1="25" y1="85" x2="400" y2="85" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="25" y1="10" x2="25" y2="85" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- Revenue line -->
+                <polyline fill="none" stroke="#1d4ed8" stroke-width="2.2" points="30,68 65,67 100,63 135,54 170,56 205,64 240,40 275,38 310,25 345,34 395,48" />
+                <!-- Gross Profit line -->
+                <polyline fill="none" stroke="#475569" stroke-width="1.8" stroke-dasharray="4 3" points="30,76 65,75 100,73 135,70 170,71 205,73 240,63 275,65 310,60 345,63 395,68" />
+                <!-- Brush mini bar -->
+                <rect x="25" y="96" width="375" height="14" fill="#f1f5f9" stroke="#cbd5e1" rx="2" />
+                <rect x="200" y="96" width="145" height="14" fill="#93c5fd" stroke="#1d4ed8" rx="2" />
+                <text x="30" y="106" font-size="8" fill="#475569">2017-01</text>
+                <text x="395" y="106" font-size="8" text-anchor="end" fill="#475569">2018-09</text>
+              </svg>
+            </div>
+            <div class="chart-desc">Legenda: Garis penuh = Revenue • Garis putus = Gross Profit • Tarik area brush untuk menyaring filter <code>Periode</code>.</div>
+          </div>
+
+          <!-- VISUAL 2 -->
+          <div class="chart-slot">
+            <div class="chart-header">
+              <div>
+                <div class="chart-insight">Toys memimpin omzet, tetapi Electronics hampir menyamai laba berkat margin 44,6%</div>
+                <div class="chart-desc">Visual 2 • Horizontal Bar Chart • Klik bar untuk Cross-Filter kategori</div>
+              </div>
+              <div class="pill-group">
+                <span class="pill active">Gross Profit</span>
+                <span class="pill">Revenue</span>
+                <span class="pill">Units</span>
+                <span class="pill">Margin %</span>
+              </div>
+            </div>
+            <div class="sketch">
+              <svg viewBox="0 0 300 115" width="100%" height="115" aria-label="Wireframe Horizontal Bar Chart Kategori">
+                <text x="4" y="19" font-size="9.5" fill="#0f172a">Toys</text>
+                <rect x="92" y="9" width="170" height="13" fill="#1d4ed8" opacity="0.75" rx="2" />
+                <text x="266" y="19" font-size="8.5" fill="#475569">1,08M</text>
+
+                <text x="4" y="40" font-size="9.5" fill="#0f172a">Electronics</text>
+                <rect x="92" y="30" width="158" height="13" fill="#64748b" opacity="0.7" rx="2" />
+                <text x="254" y="40" font-size="8.5" fill="#475569">1,00M</text>
+
+                <text x="4" y="61" font-size="9.5" fill="#0f172a">Art &amp; Crafts</text>
+                <rect x="92" y="51" width="119" height="13" fill="#94a3b8" rx="2" />
+                <text x="215" y="61" font-size="8.5" fill="#475569">753K</text>
+
+                <text x="4" y="82" font-size="9.5" fill="#0f172a">Games</text>
+                <rect x="92" y="72" width="106" height="13" fill="#cbd5e1" rx="2" />
+                <text x="202" y="82" font-size="8.5" fill="#475569">674K</text>
+
+                <text x="4" y="103" font-size="9.5" fill="#0f172a">Sports &amp; Out.</text>
+                <rect x="92" y="93" width="80" height="13" fill="#cbd5e1" rx="2" />
+                <text x="176" y="103" font-size="8.5" fill="#475569">506K</text>
+              </svg>
+            </div>
+            <div class="chart-desc">Urutan descending • Tooltip menampilkan Revenue, Gross Profit, Margin %, dan Units Sold.</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: ANALYTICAL VIEW                                           -->
+    <!-- ================================================================ -->
+    <div class="tab-panel" id="tab-analytical">
+      <div class="tab-banner">
+        <span><strong>TAB 2 — ANALYTICAL VIEW</strong> · Perbandingan, Segmentasi &amp; Drill-Down (Menjawab BQ #1, #2, #4)</span>
+        <span class="tag">Persona: Operations Manager &amp; Merchandising Manager</span>
+      </div>
+
+      <!-- VISUAL 3: DRILL-DOWN BAR CHART -->
+      <section class="wire-box">
+        <div class="section-head">
+          <h2>2A. Perbandingan Segmen Lokasi, Kota &amp; Toko (Drill-Down)</h2>
+          <span class="tag">Interaksi: Selector Dimensi · Drill-Down Breadcrumb · Lompat ke Tab 3</span>
+        </div>
+        <div class="chart-slot" style="min-height: 210px;">
+          <div class="chart-header">
+            <div>
+              <div class="chart-insight">Gerai Airport (3 toko) menghasilkan rata-rata profit per toko 62% lebih tinggi dari lokasi lain</div>
+              <div class="chart-desc">Visual 3 • Drill-Down Bar Chart • Klik Tipe Lokasi/Kota → Daftar Toko → Klik Toko buka Detail SKU di Tab 3</div>
+            </div>
+            <div class="pill-group">
+              <span class="pill active">Tipe Lokasi</span>
+              <span class="pill">Kota (Top 10)</span>
+              <span class="pill">Toko (Top/Bottom 10)</span>
+              <span class="pill">|</span>
+              <span class="pill">Total</span>
+              <span class="pill active">Rata-rata / Toko</span>
+              <span class="pill">|</span>
+              <span class="pill active">Gross Profit</span>
+              <span class="pill">Revenue</span>
+              <span class="pill">Margin %</span>
+              <span class="pill">Units</span>
+            </div>
+          </div>
+          <div>
+            <span class="breadcrumb">Breadcrumb Drill-Down: <strong>Semua Tipe Lokasi</strong> &rsaquo; <em>[Klik bar: Airport (3 toko)]</em> &rsaquo; <em>[Klik toko → Tab 3]</em></span>
+          </div>
+          <div class="sketch">
+            <svg viewBox="0 0 540 105" width="100%" height="105" aria-label="Wireframe Drill-Down Bar Chart Lokasi dan Toko">
+              <text x="6" y="21" font-size="10" fill="#0f172a" font-weight="600">Airport (3 toko)</text>
+              <rect x="130" y="9" width="320" height="16" fill="#1d4ed8" opacity="0.8" rx="2" />
+              <text x="456" y="21" font-size="9.5" fill="#1d4ed8" font-weight="600">USD 126,0K / toko (SC: 12,7h)</text>
+
+              <text x="6" y="45" font-size="10" fill="#475569">Downtown (29 toko)</text>
+              <rect x="130" y="33" width="197" height="16" fill="#94a3b8" rx="2" />
+              <text x="333" y="45" font-size="9.5" fill="#475569">USD 77,5K / toko (SC: 16,4h)</text>
+
+              <text x="6" y="69" font-size="10" fill="#475569">Commercial (12 toko)</text>
+              <rect x="130" y="57" width="196" height="16" fill="#cbd5e1" rx="2" />
+              <text x="332" y="69" font-size="9.5" fill="#475569">USD 77,2K / toko (SC: 18,0h)</text>
+
+              <text x="6" y="93" font-size="10" fill="#475569">Residential (6 toko)</text>
+              <rect x="130" y="81" width="194" height="16" fill="#cbd5e1" rx="2" />
+              <text x="330" y="93" font-size="9.5" fill="#475569">USD 76,7K / toko (SC: 17,3h)</text>
+            </svg>
+          </div>
+          <div class="chart-desc">Tooltip menampilkan total Revenue, Gross Profit, Margin %, jumlah toko, rata-rata per toko, dan Stock Cover agregat.</div>
+        </div>
+      </section>
+
+      <!-- VISUAL 4 & VISUAL 5 -->
+      <section class="wire-box">
+        <div class="section-head">
+          <h2>2B. Analisis Portofolio Produk &amp; Komposisi Nilai Persediaan</h2>
+          <span class="tag">Hubungan (Scatter) &amp; Komposisi (Treemap · Nilai Tambah)</span>
+        </div>
+        <div class="chart-grid-eq">
+          <!-- VISUAL 4: SCATTER PLOT -->
+          <div class="chart-slot">
+            <div class="chart-header">
+              <div>
+                <div class="chart-insight">Colorbuds menyumbang 21% laba (margin 53,4%), sedangkan Lego Bricks beromzet #1 namun bermargin 12,5%</div>
+                <div class="chart-desc">Visual 4 • Scatter / Bubble Quadrant Chart (35 Produk) • X: Revenue • Y: Margin % • Ukuran: Units Sold</div>
+              </div>
+              <div class="pill-group">
+                <span class="pill active">Garis: Target 29,5%</span>
+                <span class="pill">Rata-rata</span>
+              </div>
+            </div>
+            <div class="sketch">
+              <svg viewBox="0 0 360 155" width="100%" height="155" aria-label="Wireframe Scatter Plot 35 Produk">
+                <!-- Axes -->
+                <line x1="35" y1="132" x2="345" y2="132" stroke="#94a3b8" stroke-width="1.5" />
+                <line x1="35" y1="12" x2="35" y2="132" stroke="#94a3b8" stroke-width="1.5" />
+                <!-- Quadrant reference lines -->
+                <line x1="35" y1="74" x2="345" y2="74" stroke="#b45309" stroke-width="1.2" stroke-dasharray="4 3" />
+                <text x="342" y="70" font-size="8" text-anchor="end" fill="#b45309">Target Margin 29,5%</text>
+                <line x1="150" y1="12" x2="150" y2="132" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="153" y="21" font-size="8" fill="#64748b">Rata-rata Revenue</text>
+                <!-- Dots -->
+                <circle cx="245" cy="34" r="10" fill="#1d4ed8" opacity="0.75" />
+                <text x="245" y="20" font-size="8.5" text-anchor="middle" fill="#1d4ed8" font-weight="600">Colorbuds (53,4%)</text>
+                <circle cx="318" cy="112" r="9" fill="#b91c1c" opacity="0.7" />
+                <text x="315" y="100" font-size="8.5" text-anchor="end" fill="#b91c1c" font-weight="600">Lego Bricks (12,5%)</text>
+                <circle cx="192" cy="58" r="8" fill="#1d4ed8" opacity="0.55" />
+                <text x="192" y="47" font-size="8" text-anchor="middle" fill="#475569">Action Figure</text>
+                <circle cx="130" cy="44" r="7" fill="#64748b" opacity="0.55" />
+                <circle cx="95" cy="60" r="6" fill="#64748b" opacity="0.55" />
+                <circle cx="72" cy="92" r="5" fill="#94a3b8" opacity="0.65" />
+                <circle cx="112" cy="108" r="6" fill="#94a3b8" opacity="0.65" />
+                <circle cx="168" cy="102" r="5" fill="#94a3b8" opacity="0.65" />
+                <text x="190" y="148" font-size="8.5" text-anchor="middle" fill="#475569">Revenue per Produk (USD) →</text>
+              </svg>
+            </div>
+            <div class="chart-desc">Klik titik/kategori untuk cross-filter • Tooltip: Harga, Biaya, Margin %, Units, Stock Cover &amp; Zero Stock count.</div>
+          </div>
+
+          <!-- VISUAL 5: TREEMAP -->
+          <div class="chart-slot">
+            <div class="chart-header">
+              <div>
+                <div class="chart-insight">Toys menahan 33% modal stok (USD 99,9K), sementara Art &amp; Crafts paling tipis (12,98 hari)</div>
+                <div class="chart-desc">Visual 5 • Treemap (<code>d3.treemap</code>) • Luas = Inventory Value • Warna = Stock Cover • <span class="tag tag-warn">Snapshot 30 Sep 2018</span></div>
+              </div>
+              <div class="pill-group">
+                <span class="pill active">Kategori → Produk</span>
+                <span class="pill">Kota → Toko</span>
+              </div>
+            </div>
+            <div>
+              <span class="breadcrumb">Treemap Drill-Down: <strong>Semua Kategori (USD 300,2K)</strong> &rsaquo; <em>[Klik blok untuk lihat produk]</em></span>
+            </div>
+            <div class="sketch">
+              <svg viewBox="0 0 360 135" width="100%" height="135" aria-label="Wireframe Treemap Inventory Value">
+                <rect x="4" y="4" width="142" height="126" fill="#dcfce7" stroke="#64748b" stroke-width="1.2" rx="3" />
+                <text x="12" y="22" font-size="10" font-weight="700" fill="#0f172a">Toys</text>
+                <text x="12" y="36" font-size="9" fill="#475569">USD 99,9K (33%)</text>
+                <text x="12" y="50" font-size="8.5" fill="#15803d">SC: 16,75 hari</text>
+                <rect x="12" y="64" width="126" height="58" fill="#ffffff" stroke="#94a3b8" stroke-dasharray="3 2" rx="2" />
+                <text x="18" y="80" font-size="8.5" fill="#475569">Lego Bricks: USD 39,1K</text>
+                <text x="18" y="94" font-size="8" fill="#b45309">SC: 12,2 hari (Kritis)</text>
+
+                <rect x="150" y="4" width="110" height="82" fill="#fee2e2" stroke="#ef4444" stroke-width="1.2" rx="3" />
+                <text x="158" y="22" font-size="10" font-weight="700" fill="#991b1b">Art &amp; Crafts</text>
+                <text x="158" y="36" font-size="9" fill="#7f1d1d">USD 65,1K (22%)</text>
+                <text x="158" y="50" font-size="8.5" fill="#b91c1c" font-weight="600">SC: 12,98 hari (&lt;14h)</text>
+
+                <rect x="264" y="4" width="92" height="82" fill="#dcfce7" stroke="#64748b" stroke-width="1.2" rx="3" />
+                <text x="272" y="22" font-size="9.5" font-weight="700" fill="#0f172a">Sports &amp; Out.</text>
+                <text x="272" y="36" font-size="8.5" fill="#475569">USD 53,1K</text>
+                <text x="272" y="50" font-size="8.5" fill="#15803d">SC: 17,62 hari</text>
+
+                <rect x="150" y="90" width="125" height="40" fill="#e0f2fe" stroke="#64748b" stroke-width="1.2" rx="3" />
+                <text x="158" y="106" font-size="9.5" font-weight="700" fill="#0f172a">Games · USD 51,5K</text>
+                <text x="158" y="120" font-size="8.5" fill="#0369a1">SC: 24,69 hari (Aman)</text>
+
+                <rect x="279" y="90" width="77" height="40" fill="#dcfce7" stroke="#64748b" stroke-width="1.2" rx="3" />
+                <text x="285" y="106" font-size="9" font-weight="700" fill="#0f172a">Electronics</text>
+                <text x="285" y="120" font-size="8" fill="#475569">30,7K · 16,0h</text>
+              </svg>
+            </div>
+            <div class="chart-desc">Legenda Warna: Merah = Kritis (&lt;14h) • Hijau = Sehat (14–60h) • Biru = Overstock (&gt;60h).</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: DETAIL & DIAGNOSTIC                                       -->
+    <!-- ================================================================ -->
+    <div class="tab-panel" id="tab-diagnostic">
+      <div class="tab-banner">
+        <span><strong>TAB 3 — DETAIL &amp; DIAGNOSTIC</strong> · Distribusi Risiko Stok &amp; Aksi Restock Operasional (Menjawab BQ #4 &amp; Target 2)</span>
+        <span class="tag tag-warn">Snapshot 30 Sep 2018 · Persona Utama: Inventory / Merchandising Manager</span>
+      </div>
+
+      <!-- VISUAL 6 & VISUAL 7 -->
+      <section class="wire-box">
+        <div class="section-head">
+          <h2>3A. Diagnostik Kesehatan Persediaan &amp; Kepatuhan Target Stock Cover</h2>
+          <span class="tag">Klik segmen/titik untuk memfilter tabel prioritas di bawah</span>
+        </div>
+        <div class="chart-grid-eq">
+          <!-- VISUAL 6: DISTRIBUTION BAR -->
+          <div class="chart-slot">
+            <div class="chart-header">
+              <div>
+                <div class="chart-insight">Seluruh 77 pasangan stok nol masih aktif terjual (~82 unit/hari), plus 290 pasangan kritis &lt;7 hari</div>
+                <div class="chart-desc">Visual 6 • Stock Health Distribution Bar • 6 status kesehatan dari 1.593 pasangan toko–produk</div>
+              </div>
+            </div>
+            <div class="sketch">
+              <svg viewBox="0 0 360 140" width="100%" height="140" aria-label="Wireframe Distribusi 6 Status Kesehatan Stok">
+                <text x="4" y="18" font-size="9" fill="#991b1b" font-weight="600">Zero Stock (0)</text>
+                <rect x="115" y="8" width="28" height="13" fill="#ef4444" rx="2" />
+                <text x="148" y="18" font-size="8.5" fill="#991b1b" font-weight="600">77 (4,8%)</text>
+
+                <text x="4" y="40" font-size="9" fill="#b45309" font-weight="600">Kritis (&lt;7 hari)</text>
+                <rect x="115" y="30" width="96" height="13" fill="#f59e0b" rx="2" />
+                <text x="216" y="40" font-size="8.5" fill="#b45309">290 (18,2%)</text>
+
+                <text x="4" y="62" font-size="9" fill="#475569">Waspada (7–14h)</text>
+                <rect x="115" y="52" width="88" height="13" fill="#fbbf24" opacity="0.7" rx="2" />
+                <text x="208" y="62" font-size="8.5" fill="#475569">266 (16,7%)</text>
+
+                <text x="4" y="84" font-size="9" fill="#15803d">Sehat (14–60h)</text>
+                <rect x="115" y="74" width="195" height="13" fill="#22c55e" opacity="0.65" rx="2" />
+                <text x="314" y="84" font-size="8.5" fill="#15803d">660</text>
+
+                <text x="4" y="106" font-size="9" fill="#0369a1">Overstock (&gt;60h)</text>
+                <rect x="115" y="96" width="69" height="13" fill="#38bdf8" opacity="0.75" rx="2" />
+                <text x="189" y="106" font-size="8.5" fill="#0369a1">209 (13,1%)</text>
+
+                <text x="4" y="128" font-size="9" fill="#64748b">Tanpa Sales 91h</text>
+                <rect x="115" y="118" width="32" height="13" fill="#94a3b8" rx="2" />
+                <text x="152" y="128" font-size="8.5" fill="#64748b">91 (5,7% · SC kosong)</text>
+              </svg>
+            </div>
+            <div class="chart-desc">Klik salah satu batang status untuk menyaring tabel prioritas di bawah (klik ulang untuk reset status).</div>
+          </div>
+
+          <!-- VISUAL 7: LOLLIPOP TARGET COMPLIANCE -->
+          <div class="chart-slot">
+            <div class="chart-header">
+              <div>
+                <div class="chart-insight">14 dari 50 toko gagal target 14 hari — termasuk seluruh Top 5 toko paling untung &amp; tipe Airport (12,7h)</div>
+                <div class="chart-desc">Visual 7 • Lollipop Target Compliance Chart • Garis referensi target toko (14h) &amp; nasional (20h)</div>
+              </div>
+              <div class="pill-group">
+                <span class="pill active">Per Toko (15 Terendah)</span>
+                <span class="pill">Per Tipe Lokasi</span>
+              </div>
+            </div>
+            <div class="sketch">
+              <svg viewBox="0 0 360 140" width="100%" height="140" aria-label="Wireframe Lollipop Target Compliance 14 Hari">
+                <!-- Target reference lines -->
+                <line x1="252" y1="8" x2="252" y2="128" stroke="#b91c1c" stroke-width="1.3" stroke-dasharray="4 3" />
+                <text x="250" y="137" font-size="8" text-anchor="end" fill="#b91c1c" font-weight="600">Target Toko 14h</text>
+                <line x1="312" y1="8" x2="312" y2="128" stroke="#15803d" stroke-width="1.1" stroke-dasharray="3 3" />
+                <text x="315" y="137" font-size="8" fill="#15803d">20h</text>
+
+                <!-- Axis -->
+                <line x1="125" y1="8" x2="125" y2="128" stroke="#94a3b8" stroke-width="1.2" />
+
+                <!-- Lollipops -->
+                <text x="4" y="24" font-size="9" fill="#0f172a">Guanajuato 1</text>
+                <line x1="125" y1="20" x2="204" y2="20" stroke="#ef4444" stroke-width="2" />
+                <circle cx="204" cy="20" r="4.5" fill="#b91c1c" />
+                <text x="212" y="23" font-size="8.5" fill="#b91c1c">8,7h</text>
+
+                <text x="4" y="46" font-size="9" fill="#0f172a">Saltillo 1</text>
+                <line x1="125" y1="42" x2="220" y2="42" stroke="#ef4444" stroke-width="2" />
+                <circle cx="220" cy="42" r="4.5" fill="#b91c1c" />
+                <text x="228" y="45" font-size="8.5" fill="#b91c1c">10,5h</text>
+
+                <text x="4" y="68" font-size="9" fill="#0f172a">Monterrey 2 (Top 4)</text>
+                <line x1="125" y1="64" x2="221" y2="64" stroke="#ef4444" stroke-width="2" />
+                <circle cx="221" cy="64" r="4.5" fill="#b91c1c" />
+                <text x="229" y="67" font-size="8.5" fill="#b91c1c">10,6h</text>
+
+                <text x="4" y="90" font-size="9" fill="#0f172a">Guadalajara 3 (Airp.)</text>
+                <line x1="125" y1="86" x2="227" y2="86" stroke="#ef4444" stroke-width="2" />
+                <circle cx="227" cy="86" r="4.5" fill="#b91c1c" />
+                <text x="235" y="89" font-size="8.5" fill="#b91c1c">11,3h</text>
+
+                <text x="4" y="112" font-size="9" fill="#475569">Ciudad Mexico 2 (Top 1)</text>
+                <line x1="125" y1="108" x2="248" y2="108" stroke="#f59e0b" stroke-width="2" />
+                <circle cx="248" cy="108" r="4.5" fill="#b45309" />
+                <text x="256" y="111" font-size="8.5" fill="#b45309">13,6h</text>
+              </svg>
+            </div>
+            <div class="chart-desc">Mode <code>Per Tipe Lokasi</code> membandingkan Airport (12,7h), Downtown (16,4h), Residential (17,3h), Commercial (18,0h).</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VISUAL 8: TABEL PRIORITAS DIAGNOSTIK -->
+      <section class="wire-box">
+        <div class="section-head">
+          <h2>3B. Tabel Prioritas Diagnostik — Aksi Restock SKU–Toko</h2>
+          <span class="tag">Default: Zero Stock &amp; Kritis (&lt;7 hari) urut Units 91d ↓</span>
+        </div>
+        <div class="table-controls">
+          <div class="fake-input">Cari nama toko, kota, atau produk...</div>
+          <div class="fake-select">Status: Prioritas (Zero Stock + Kritis &lt;7h)</div>
+          <div class="fake-select">Urutkan: Units 91d (Tertinggi ↓)</div>
+        </div>
+        <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th>Toko</th>
+                <th>Kota</th>
                 <th>Produk</th>
-                <th>Stok</th>
-                <th>Units 91d</th>
-                <th>Stock Cover</th>
+                <th>Kategori</th>
+                <th class="num">Stok</th>
+                <th class="num">Units 91d</th>
+                <th class="num">Avg/Hari</th>
+                <th class="num">Stock Cover</th>
+                <th class="num">Inv. Value</th>
                 <th>Status</th>
               </tr>
             </thead>
             <tbody>
               <tr>
                 <td>Maven Toys Guadalajara 1</td>
+                <td>Guadalajara</td>
                 <td>Animal Figures</td>
-                <td>0</td>
-                <td>123</td>
-                <td>0,0 hari</td>
+                <td>Toys</td>
+                <td class="num">0</td>
+                <td class="num">123</td>
+                <td class="num">1,35</td>
+                <td class="num">0,0 hari</td>
+                <td class="num">USD 0,00</td>
                 <td><span class="tag tag-danger">Zero Stock</span></td>
               </tr>
               <tr>
                 <td>[Nama Toko]</td>
+                <td>[Kota]</td>
+                <td>Playfoam</td>
+                <td>Art &amp; Crafts</td>
+                <td class="num">0</td>
+                <td class="num">[Units 91d]</td>
+                <td class="num">[Avg/h]</td>
+                <td class="num">0,0 hari</td>
+                <td class="num">USD 0,00</td>
+                <td><span class="tag tag-danger">Zero Stock</span></td>
+              </tr>
+              <tr>
+                <td>[Nama Toko]</td>
+                <td>[Kota]</td>
                 <td>[Nama Produk]</td>
-                <td>[Jumlah Stok]</td>
-                <td>[Units 91d]</td>
-                <td>[Stock Cover] hari</td>
-                <td><span class="tag tag-warn">Low Cover</span></td>
+                <td>[Kategori]</td>
+                <td class="num">[Stok &gt; 0]</td>
+                <td class="num">[Units 91d]</td>
+                <td class="num">[Avg/h]</td>
+                <td class="num">[&lt; 7,0] hari</td>
+                <td class="num">USD [...]</td>
+                <td><span class="tag tag-warn">Kritis &lt;7h</span></td>
               </tr>
             </tbody>
           </table>
         </div>
-      </div>
-    </section>
+        <p class="chart-desc" style="margin: 8px 0 0;">
+          Catatan Empty State: Jika kombinasi filter/pencarian menghasilkan 0 baris, tampilkan kotak pesan informatif <em>"Tidak ada data untuk kombinasi filter ini"</em> beserta tombol <strong>Reset Filter</strong>.
+        </p>
+      </section>
+    </div>
 
-    <!-- ZONA 4: CATATAN UX & INTERAKSI -->
+    <!-- ZONA BAWAH PERSISTEN: CATATAN UX & KONTRAK IMPLEMENTASI -->
     <section class="wire-box">
       <div class="section-head">
-        <h2>5. Rekomendasi UX &amp; Aturan Interaksi (Elsya)</h2>
-        <span class="tag">Panduan untuk Implementasi Clara</span>
+        <h2>Panduan UX, Aturan Interaksi &amp; Kontrak Implementasi (React + D3.js v7)</h2>
+        <span class="tag">Sinkron dengan docs/visualization_plan.md &amp; docs/testing.md</span>
       </div>
       <div class="ux-notes">
         <div>
-          <strong>Hierarki Baca &amp; Layout</strong>
+          <strong>Hierarki 3 Tab &amp; Single State</strong>
           <ul>
-            <li>Pola baca atas ke bawah: Filter Global &rarr; 7 Ringkasan KPI &rarr; Grafik Penjualan &rarr; Grafik &amp; Risiko Stok.</li>
-            <li>Label kategori diposisikan horizontal pada bar chart agar teks panjang tidak terpotong.</li>
+            <li>Seluruh filter global, tab aktif, brush periode, cross-filter, dan drill-down disimpan dalam 1 state terpusat di React (<code>App.jsx</code>).</li>
+            <li>Setiap grafik memakai judul kalimat insight diikuti subjudul metrik/sumbu.</li>
           </ul>
         </div>
         <div>
-          <strong>Konsistensi Angka &amp; Rumus</strong>
+          <strong>Konsistensi Rumus &amp; Target</strong>
           <ul>
-            <li>
-              Gross Profit Margin dihitung dari total Gross Profit dibagi total Revenue.
-              Stock Cover dihitung dari total Stock_On_Hand dibagi total Avg_Daily_Units_91d,
-              termasuk seluruh record inventory yang sesuai dengan filter aktif, termasuk
-              pasangan toko-produk tanpa penjualan.
-            </li>
-            <li>
-              Margin dan Stock Cover dihitung ulang dari total hasil filter, bukan rata-rata baris.
-            </li>
-            <li>
-              Format seragam: <code>USD</code> 2 desimal (atau <code>M</code>/<code>K</code>
-              dengan angka penuh di sublabel), persentase 2 desimal, hari 1 desimal.
-            </li>
+            <li><code>Gross Profit Margin = Total Gross_Profit / Total Revenue</code> (target <code>≥ 29,5%</code>).</li>
+            <li><code>Stock Cover = Total Stock_On_Hand / Total Avg_Daily_Units_91d</code> memakai seluruh record inventory sesuai filter (termasuk 91 pasangan tanpa penjualan 91h).</li>
+            <li>Target: Revenue/bln <code>≥ USD 773,6K</code>, Zero Stock <code>≤ 2,7%</code>, Stock Cover <code>≥ 20h</code> agregat &amp; <code>≥ 14h</code>/toko.</li>
           </ul>
         </div>
         <div>
-          <strong>Feedback &amp; Edge Cases</strong>
+          <strong>Aksesibilitas &amp; Edge Cases</strong>
           <ul>
-            <li>Tampilkan pesan <em>empty state</em> + tombol "Reset Filter" jika kombinasi filter menghasilkan 0 baris.</li>
-            <li>Nonaktifkan / beri info jelas jika filter bulan diubah agar user tahu KPI stok tetap per 30 Sep 2018.</li>
+            <li>Status tidak hanya mengandalkan warna: gunakan badge teks, pola garis penuh vs putus, dan garis target berlabel.</li>
+            <li>Filter <code>Periode</code> / D3 Brush hanya memengaruhi data penjualan; komponen stok tetap berlabel <code>Snapshot 30 Sep 2018</code>.</li>
           </ul>
         </div>
       </div>
     </section>
   </main>
+
+  <script>
+    (function () {
+      const root = document.getElementById('wireframeRoot');
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+      function activateTab(tabId) {
+        root.classList.remove('show-all');
+        toggleAllBtn.classList.remove('active');
+        toggleAllBtn.textContent = 'Tampilkan Semua Tab (Mode Review / Cetak)';
+        tabButtons.forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tabId));
+        panels.forEach((panel) => panel.classList.toggle('active', panel.id === tabId));
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+      });
+
+      toggleAllBtn.addEventListener('click', () => {
+        const showingAll = root.classList.toggle('show-all');
+        toggleAllBtn.classList.toggle('active', showingAll);
+        toggleAllBtn.textContent = showingAll
+          ? 'Kembali ke Mode 1 Tab Aktif'
+          : 'Tampilkan Semua Tab (Mode Review / Cetak)';
+      });
+    })();
+  </script>
 </body>
 </html>

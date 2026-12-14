@@ -11,7 +11,7 @@ Folder `data/processed/`: `sales_clean`, `products_clean`, `stores_clean`, `inve
 ## 3. Langkah
 1. **Gabungkan tabel.** Sales digabung dengan products lewat `Product_ID`, dan dengan stores lewat `Store_ID`. Semua baris sales menemukan pasangannya (cocok 100%), dan jumlah barisnya tetap 829.262, jadi tidak ada baris yang berlipat.
 2. **Hitung kolom baru.** Revenue = Units x harga jual. Cost = Units x biaya produk. Gross Profit = Revenue - Cost.
-3. **Ringkas per bulan.** Transaksi dijumlahkan per toko, produk, dan bulan, menjadi `fact_sales_monthly` (22.931 baris, sekitar 0,9 MB). Kolom toko dan produk tetap ada, jadi dashboard masih bisa difilter per toko, kota, dan kategori.
+3. **Ringkas per bulan.** Transaksi dijumlahkan per toko, produk, dan bulan, menjadi `fact_sales_monthly` (22.931 baris, sekitar 0,9 MB). Kunci waktu, toko, dan produk (`Date_Key`, `Store_ID`, `Product_ID`) tetap dipertahankan agar dashboard dapat memfilter per waktu, toko, kota, tipe lokasi, dan kategori setelah dihubungkan dengan tabel dimensi.
 4. **Siapkan tabel stok.** Inventory digabung dengan biaya/harga produk dan penjualan 91 hari terakhir, menjadi `fact_inventory_snapshot`. Di sini dihitung nilai persediaan, penanda stok nol, rata-rata penjualan harian, dan Stock Cover.
 5. **Cocokkan dengan data mentah.** Total dihitung ulang dari data mentah lalu dibandingkan dengan tabel ringkasan. Hasilnya sama persis.
 
@@ -64,6 +64,8 @@ Angka ini bisa dipakai untuk mengecek apakah dashboard sudah benar.
 
 ## 7. Hasil
 Disimpan di `data/final/`: `fact_sales_monthly.csv` dan `fact_inventory_snapshot.csv`. Tabel dimensinya dibuat di notebook 04. Total seluruh file final sekitar 1 MB.
+
+Catatan penggunaan di dashboard (`docs/visualization_plan.md`): kolom `Stock_On_Hand` dan `Stock_Cover_Days` pada `fact_inventory_snapshot.csv` juga digunakan di lapisan visualisasi untuk mengelompokkan status kesehatan stok (`Zero Stock`, `Kritis <7h`, `Waspada 7–14h`, `Sehat 14–60h`, `Overstock >60h`, dan `Tanpa Penjualan 91h`) serta memantau kepatuhan target per toko (`≥14 hari`: 36 toko memenuhi, 14 toko belum).
 
 ## 8. Responsibility
 

@@ -37,7 +37,7 @@ Hal lain yang dicatat:
 ## 4. Hal yang belum pasti
 1. Data inventory tidak punya tanggal. Kita anggap kondisinya per 30 September 2018 (akhir data penjualan). Perlu dikonfirmasi ke Arif.
 2. Inventory hanya berisi 1.593 dari 1.750 kombinasi toko dan produk (50 toko x 35 produk). Ada 41 kombinasi yang pernah terjual tapi tidak punya catatan stok. Kombinasi ini tidak diisi 0, karena belum tentu stoknya kosong. Akibatnya Zero Stock Rate dihitung dari 1.593 baris yang ada (77 / 1.593 = 4,83%).
-3. Dari 77 baris stok nol, semuanya masih punya penjualan dalam 90 hari terakhir. Artinya produk itu laku tapi stoknya habis, dan ini bisa dibahas di bagian insight.
+3. Dari 77 baris stok nol, semuanya masih punya penjualan dalam 91 hari terakhir. Artinya produk itu laku tapi stoknya habis, dan ini bisa dibahas di bagian insight.
 
 ## 5. Kesimpulan
 Kualitas data sudah baik. Tidak ada baris yang dihapus. Yang dilakukan hanya mengubah tipe data dan memperbaiki satu typo. Setelah cleaning, jumlah baris, total `Units`, dan total stok sama persis dengan data mentah.
