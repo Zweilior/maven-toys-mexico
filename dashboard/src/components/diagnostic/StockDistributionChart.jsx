@@ -153,7 +153,6 @@ export default function StockDistributionChart({
           <h3 className="chart-insight">Distribusi Status Kesehatan Stok</h3>
           <p className="chart-subtitle">
             <span>Seluruh 77 pasangan stok nol masih aktif terjual (~82 unit/hari), plus 290 pasangan kritis &lt;7 hari</span>
-            <span className="badge badge-warn">Snapshot 30 Sep 2018</span>
           </p>
         </div>
       </div>

@@ -53,7 +53,7 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
       {/* 1A. Profitability KPIs */}
       <section className="kpi-group" aria-label="Profitability KPIs">
         <div className="section-header">
-          <h2 className="section-title">1A. Profitability KPIs (Data Penjualan)</h2>
+          <h2 className="section-title">Profitability</h2>
         </div>
 
         <div className="kpi-grid-4">
@@ -63,26 +63,19 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
               <KpiIcon icon={CircleDollarSign} tone="cobalt" />
               <span className="kpi-name">Revenue</span>
             </div>
-            <div className="kpi-value tabular-nums">
+            <div className="kpi-value tabular-nums" title={hasSales ? formatCurrencyFull(kpis.revenue) : undefined}>
               {hasSales ? formatCurrencyCompact(kpis.revenue, 2) : '—'}
             </div>
             <div className="kpi-sub tabular-nums">
-              {hasSales ? `Total: ${formatCurrencyFull(kpis.revenue)}` : 'Tidak ada data penjualan'}
+              {hasSales && kpis.avgMonthlyRevenue !== null
+                ? `Rata-rata: ${formatCurrencyCompact(kpis.avgMonthlyRevenue, 1)}/bln`
+                : 'Tidak ada data penjualan'}
             </div>
             <div className="kpi-footer">
-              {hasSales && kpis.avgMonthlyRevenue !== null ? (
-                <>
-                  <span
-                    className={`badge tabular-nums ${
-                      hasDimensionFilter ? 'badge-cobalt' : revMeetsTarget ? 'badge-ok' : 'badge-warn'
-                    }`}
-                  >
-                    Rata-rata: {formatCurrencyCompact(kpis.avgMonthlyRevenue, 1)}/bln
-                  </span>
-                  {!hasDimensionFilter && (
-                    <span className="kpi-target-note">Target ≥ 773,6K/bln</span>
-                  )}
-                </>
+              {hasSales && kpis.avgMonthlyRevenue !== null && !hasDimensionFilter ? (
+                <span className={`kpi-target-text tabular-nums ${revMeetsTarget ? 'is-ok' : 'is-warn'}`}>
+                  Target ≥ 773,6K/bln
+                </span>
               ) : (
                 <span className="kpi-target-note">Target nasional ≥ USD 773,6K/bln</span>
               )}
@@ -95,12 +88,10 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
               <KpiIcon icon={TrendingUp} tone="emerald" />
               <span className="kpi-name">Gross Profit</span>
             </div>
-            <div className="kpi-value tabular-nums">
+            <div className="kpi-value tabular-nums" title={hasSales ? formatCurrencyFull(kpis.grossProfit) : undefined}>
               {hasSales ? formatCurrencyCompact(kpis.grossProfit, 2) : '—'}
             </div>
-            <div className="kpi-sub tabular-nums">
-              {hasSales ? `Total: ${formatCurrencyFull(kpis.grossProfit)}` : 'Tidak ada data penjualan'}
-            </div>
+            {!hasSales && <div className="kpi-sub">Tidak ada data penjualan</div>}
             <div className="kpi-footer">
               <span className="kpi-target-note tabular-nums">
                 {hasSales ? `Biaya pokok: ${formatCurrencyCompact(kpis.cost, 2)}` : 'Tumbuh sebanding Revenue'}
@@ -117,11 +108,10 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             <div className="kpi-value tabular-nums">
               {hasSales ? formatPercent(kpis.grossProfitMarginPct, 2) : '—'}
             </div>
-            <div className="kpi-sub">Agregat: Total Profit ÷ Total Revenue</div>
             <div className="kpi-footer">
               {hasSales ? (
                 <>
-                  <span className={`badge ${marginMeetsTarget ? 'badge-ok' : 'badge-warn'}`}>
+                  <span className={`kpi-target-text ${marginMeetsTarget ? 'is-ok' : 'is-warn'}`}>
                     Target ≥ 29,5%
                   </span>
                   <span className="kpi-target-note tabular-nums">
@@ -162,10 +152,7 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
       {/* 1B. Stock Availability KPIs (Snapshot 30 Sep 2018) */}
       <section className="kpi-group" aria-label="Stock Availability KPIs">
         <div className="section-header">
-          <h2 className="section-title">1B. Stock Availability KPIs</h2>
-          <span className="badge badge-warn">
-            Snapshot 30 Sep 2018 · Tidak dipengaruhi filter periode
-          </span>
+          <h2 className="section-title">Stock Availability</h2>
         </div>
 
         <div className="kpi-grid-3">
@@ -186,7 +173,7 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             <div className="kpi-footer">
               {hasInv ? (
                 <>
-                  <span className={`badge ${zeroMeetsTarget ? 'badge-ok' : 'badge-danger'}`}>
+                  <span className={`kpi-target-text ${zeroMeetsTarget ? 'is-ok' : 'is-danger'}`}>
                     Target ≤ 2,7%
                   </span>
                   <span className="kpi-target-note">
@@ -199,24 +186,20 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             </div>
           </article>
 
-          {/* KPI 6: Stock Cover (Agregat) */}
+          {/* KPI 6: Stock Cover */}
           <article className="kpi-card">
             <div className="kpi-top">
               <KpiIcon icon={Clock} tone="amber" />
-              <span className="kpi-name">Stock Cover (Agregat)</span>
+              <span className="kpi-name">Stock Cover</span>
             </div>
             <div className="kpi-value tabular-nums">
               {hasInv ? formatDays(kpis.stockCoverDays, 2) : '—'}
             </div>
-            <div className="kpi-sub tabular-nums">
-              {hasInv
-                ? `${kpis.storesMeeting14d} dari ${kpis.storesTotal} toko ≥ 14 hari · Basis penjualan 91 hari`
-                : 'Tidak ada data persediaan'}
-            </div>
+            {!hasInv && <div className="kpi-sub">Tidak ada data persediaan</div>}
             <div className="kpi-footer">
               {hasInv ? (
                 <>
-                  <span className={`badge ${coverMeetsTarget ? 'badge-ok' : 'badge-warn'}`}>
+                  <span className={`kpi-target-text ${coverMeetsTarget ? 'is-ok' : 'is-warn'}`}>
                     Target ≥ 20 hari
                   </span>
                   <span className="kpi-target-note">
@@ -237,14 +220,13 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
               <KpiIcon icon={Layers} tone="sky" />
               <span className="kpi-name">Inventory Value</span>
             </div>
-            <div className="kpi-value tabular-nums">
+            <div
+              className="kpi-value tabular-nums"
+              title={hasInv ? `${formatCurrencyFull(kpis.inventoryValue)} (at cost)` : undefined}
+            >
               {hasInv ? formatCurrencyCompact(kpis.inventoryValue, 2) : '—'}
             </div>
-            <div className="kpi-sub tabular-nums">
-              {hasInv
-                ? `Total: ${formatCurrencyFull(kpis.inventoryValue)} (at cost)`
-                : 'Tidak ada data persediaan'}
-            </div>
+            {!hasInv && <div className="kpi-sub">Tidak ada data persediaan</div>}
             <div className="kpi-footer">
               <span className="kpi-target-note tabular-nums">
                 {hasInv

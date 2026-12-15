@@ -227,6 +227,48 @@
   font-weight: 600;
 }
 
+.period-locked-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-faint);
+}
+
+.period-locked {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-control);
+  border: 1px dashed var(--border-strong);
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: not-allowed;
+  user-select: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.period-locked-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--warn-text);
+  flex-shrink: 0;
+}
+
+.filter-select:disabled {
+  background: var(--bg-muted);
+  color: var(--text-muted);
+  border-color: var(--border-subtle);
+  cursor: not-allowed;
+  opacity: 0.78;
+}
+
 .filter-select,
 .filter-input {
   width: 100%;
@@ -524,9 +566,9 @@
 }
 
 .kpi-value {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
   line-height: 1.15;
 }
@@ -553,6 +595,24 @@
   color: var(--text-muted);
 }
 
+.kpi-target-text {
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.kpi-target-text.is-ok {
+  color: var(--ok-text);
+}
+
+.kpi-target-text.is-warn {
+  color: var(--warn-text);
+}
+
+.kpi-target-text.is-danger {
+  color: var(--danger-text);
+}
+
 /* ---------- Chart Grid & Card Header ---------- */
 .chart-grid-overview {
   display: grid;
@@ -574,6 +634,16 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+}
+
+.chart-card-head-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.chart-card-head-stack .chart-titles {
+  flex: none;
 }
 
 .chart-titles {
@@ -957,6 +1027,7 @@
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  margin-left: auto;
 }
 
 .table-toolbar-left .filter-select {
@@ -970,14 +1041,13 @@
 
 .table-search-wrap {
   position: relative;
-  margin-left: auto;
   width: 320px;
   max-width: 100%;
 }
 
 .table-search-icon {
   position: absolute;
-  left: 11px;
+  left: 13px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--text-faint);
@@ -985,7 +1055,9 @@
 }
 
 .table-search-input {
-  padding-left: 33px;
+  border-radius: var(--radius-pill);
+  padding-left: 36px;
+  padding-right: 14px;
 }
 
 .table-scroll {

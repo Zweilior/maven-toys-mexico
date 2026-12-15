@@ -219,7 +219,6 @@ export default function InventoryTreemapChart({
           <h3 className="chart-insight">Komposisi Nilai Persediaan &amp; Stock Cover</h3>
           <p className="chart-subtitle">
             <span>Toys menahan 33% modal stok (USD 99,9K), sementara Art &amp; Crafts paling tipis (12,98 hari)</span>
-            <span className="badge badge-warn">Snapshot 30 Sep 2018</span>
           </p>
         </div>
 

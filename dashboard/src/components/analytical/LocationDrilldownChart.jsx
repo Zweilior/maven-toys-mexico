@@ -226,12 +226,9 @@ export default function LocationDrilldownChart({
 
   return (
     <section className="surface-card" aria-label="Visual 3 Perbandingan Lokasi Kota dan Toko">
-      <div className="chart-card-head">
+      <div className="chart-card-head chart-card-head-stack">
         <div className="chart-titles">
           <h3 className="chart-insight">Performa per Lokasi, Kota &amp; Toko</h3>
-          <p className="chart-subtitle">
-            <span>Gerai Airport (3 toko) menghasilkan rata-rata profit per toko 62% lebih tinggi dari lokasi lain</span>
-          </p>
         </div>
 
         <div className="chart-controls">
@@ -336,6 +333,10 @@ export default function LocationDrilldownChart({
           <svg ref={svgRef} className="chart-svg" aria-label="Grafik drill-down lokasi, kota, dan toko" />
         )}
       </div>
+
+      <p className="chart-footnote">
+        Gerai Airport (3 toko) menghasilkan rata-rata profit per toko 62% lebih tinggi dari lokasi lain.
+      </p>
     </section>
   );
 }

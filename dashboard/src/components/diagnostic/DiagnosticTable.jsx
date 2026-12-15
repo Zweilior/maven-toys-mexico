@@ -119,8 +119,23 @@ export default function DiagnosticTable({
         })}
       </div>
 
-      {/* Table Controls: Page Size on left, Search on right */}
+      {/* Table Controls: Search on left, Page Size on right */}
       <div className="table-toolbar">
+        <div className="table-search-wrap">
+          <Search className="table-search-icon" size={15} strokeWidth={2} aria-hidden="true" />
+          <input
+            type="search"
+            className="filter-input table-search-input"
+            aria-label="Cari toko, kota, atau produk"
+            placeholder="Cari nama toko, kota, atau produk..."
+            value={search}
+            onChange={(e) => {
+              onSearchChange(e.target.value);
+              setRequestedPage(1);
+            }}
+          />
+        </div>
+
         <div className="table-toolbar-left">
           <select
             className="filter-select tabular-nums table-pagesize-select"
@@ -135,21 +150,6 @@ export default function DiagnosticTable({
             <option value={50}>50 / hal</option>
             <option value={100}>100 / hal</option>
           </select>
-        </div>
-
-        <div className="table-search-wrap">
-          <Search className="table-search-icon" size={15} strokeWidth={2} aria-hidden="true" />
-          <input
-            type="search"
-            className="filter-input table-search-input"
-            aria-label="Cari toko, kota, atau produk"
-            placeholder="Cari nama toko, kota, atau produk..."
-            value={search}
-            onChange={(e) => {
-              onSearchChange(e.target.value);
-              setRequestedPage(1);
-            }}
-          />
         </div>
       </div>
 
