@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
+import { placeLabels } from '../src/utils/labelPlacement.js';
+import { buildCategoryInsight } from '../src/utils/categoryInsight.js';
 import {
   TARGETS,
   buildNormalizedDataset,
@@ -230,4 +232,42 @@ assert.equal(base2018.grossProfitMarginPct.toFixed(1), '26.2', 'Baseline margin 
 // Inventory Value saat ini berada di bawah batas indikatif US$313.000
 assert.ok(fullKpis.inventoryValue <= TARGETS.inventoryValueMax, 'Inventory Value melebihi batas');
 
-console.log('ALL ANALYTICS & TEST SCENARIO CHECKS PASSED (TC-01..TC-05, TC-08, TC-11)');
+// TC-12: Teks insight kategori dinamis mengikuti metrik dan filter
+const catAgg = (filters) => {
+  const rows = filterSales(dataset.salesRows, filters);
+  const map = new Map();
+  for (const r of rows) {
+    const c = map.get(r.category) ?? { category: r.category, revenue: 0, grossProfit: 0, units: 0 };
+    c.revenue += r.revenue;
+    c.grossProfit += r.grossProfit;
+    c.units += r.units;
+    map.set(r.category, c);
+  }
+  return [...map.values()].map((c) => ({ ...c, marginPct: (c.grossProfit / c.revenue) * 100 }));
+};
+const cats2018 = catAgg({ ...fullFilters, startMonth: '2018-01', endMonth: '2018-09' });
+assert.ok(buildCategoryInsight(cats2018, 'grossProfit').startsWith('Art & Crafts memimpin laba kotor'), 'Insight Gross Profit Jan-Sep 2018 harus menyebut Art & Crafts');
+assert.ok(buildCategoryInsight(cats2018, 'grossProfit').includes('Electronics'), 'Insight harus menyebut margin tertinggi (Electronics)');
+assert.ok(buildCategoryInsight(cats2018, 'marginPct').startsWith('Electronics bermargin tertinggi'), 'Insight margin salah');
+assert.ok(buildCategoryInsight(cats2018, 'units').includes('unit'), 'Insight units salah');
+assert.equal(buildCategoryInsight([], 'grossProfit'), '', 'Insight data kosong harus string kosong');
+assert.ok(buildCategoryInsight(cats2018.slice(0, 1), 'revenue').includes('margin'), 'Insight 1 kategori salah');
+
+// TC-13: Label scatter tidak saling menimpa (kasus Magic Sand dan Lego Bricks berdekatan)
+const nearby = [
+  { x: 300, y: 200, r: 14, text: 'Lego Bricks (12,5%)' },
+  { x: 318, y: 204, r: 13, text: 'Magic Sand (12,5%)' },
+  { x: 140, y: 90, r: 10, text: 'Colorbuds (53,4%)' },
+  { x: 345, y: 60, r: 9, text: 'Action Figure (37,5%)' },
+];
+const laid = placeLabels(nearby, { innerW: 360 });
+for (let i = 0; i < laid.length; i++) {
+  for (let j = i + 1; j < laid.length; j++) {
+    const a = laid[i].box;
+    const b = laid[j].box;
+    const overlap = a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+    assert.equal(overlap, false, `Label ${laid[i].text} dan ${laid[j].text} saling menimpa`);
+  }
+}
+
+console.log('ALL ANALYTICS & TEST SCENARIO CHECKS PASSED (TC-01..TC-05, TC-08, TC-11..TC-13)');
