@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { ChartBarStacked } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import {
   formatCurrencyFull,
@@ -150,7 +151,10 @@ export default function StockDistributionChart({
     <section className="surface-card" aria-label="Visual 6 Distribusi Kesehatan Stok">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Distribusi Status Kesehatan Stok</h3>
+          <h3 className="chart-insight">
+            <ChartBarStacked size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Distribusi Status Kesehatan Stok
+          </h3>
           <p className="chart-subtitle">
             <span>Seluruh 77 pasangan stok nol masih aktif terjual (~82 unit/hari), plus 290 pasangan kritis &lt;7 hari</span>
           </p>

@@ -191,6 +191,31 @@ export default function App() {
     }
   }, [treemapMode]);
 
+  const handleSelectStatus = useCallback((nextStatus) => {
+    setTooltip(null);
+    setTableStatusFilter(nextStatus);
+  }, []);
+
+  const handleDrillIntoParent = useCallback((parent) => {
+    setTooltip(null);
+    setDrillSelectedParent(parent);
+  }, []);
+
+  const handleClearDrill = useCallback(() => {
+    setTooltip(null);
+    setDrillSelectedParent(null);
+  }, []);
+
+  const handleSelectStore = useCallback(
+    (nextStoreId) => handleUpdateFilter({ storeId: nextStoreId }),
+    [handleUpdateFilter]
+  );
+
+  const handleSelectLocation = useCallback(
+    (nextLocation) => handleUpdateFilter({ location: nextLocation }),
+    [handleUpdateFilter]
+  );
+
   // Derived filtered facts
   const filteredSales = useMemo(
     () => (dataset ? filterSales(dataset.salesRows, filters) : []),
@@ -413,14 +438,8 @@ export default function App() {
             onAggModeChange={setDrillAggMode}
             onStoreOrderChange={setDrillStoreOrder}
             onMetricChange={setDrillMetric}
-            onDrillIntoParent={(parent) => {
-              setTooltip(null);
-              setDrillSelectedParent(parent);
-            }}
-            onClearDrill={() => {
-              setTooltip(null);
-              setDrillSelectedParent(null);
-            }}
+            onDrillIntoParent={handleDrillIntoParent}
+            onClearDrill={handleClearDrill}
             onJumpToStoreDiagnostic={handleJumpToStoreDiagnostic}
             onTooltip={setTooltip}
             onReset={handleResetAll}
@@ -470,10 +489,7 @@ export default function App() {
               data={stockDistribution}
               activeStatusFilter={tableStatusFilter}
               totalPairs={filteredInv.length}
-              onSelectStatus={(nextStatus) => {
-                setTooltip(null);
-                setTableStatusFilter(nextStatus);
-              }}
+              onSelectStatus={handleSelectStatus}
               onTooltip={setTooltip}
               onReset={handleResetAll}
             />
@@ -487,8 +503,8 @@ export default function App() {
                 setTooltip(null);
                 setLollipopMode(nextMode);
               }}
-              onSelectStore={(nextStoreId) => handleUpdateFilter({ storeId: nextStoreId })}
-              onSelectLocation={(nextLocation) => handleUpdateFilter({ location: nextLocation })}
+              onSelectStore={handleSelectStore}
+              onSelectLocation={handleSelectLocation}
               onTooltip={setTooltip}
               onReset={handleResetAll}
             />

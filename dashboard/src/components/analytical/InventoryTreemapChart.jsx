@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { LayoutGrid } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import {
   formatCurrencyCompact,
@@ -216,7 +217,10 @@ export default function InventoryTreemapChart({
     <section className="surface-card" aria-label="Visual 5 Treemap Nilai Persediaan">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Komposisi Nilai Persediaan &amp; Stock Cover</h3>
+          <h3 className="chart-insight">
+            <LayoutGrid size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Komposisi Nilai Persediaan &amp; Stock Cover
+          </h3>
           <p className="chart-subtitle">
             <span>Toys menahan 33% modal stok (USD 99,9K), sementara Art &amp; Crafts paling tipis (12,98 hari)</span>
           </p>

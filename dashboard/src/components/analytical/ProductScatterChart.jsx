@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { ChartScatter } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import { CATEGORY_COLORS, TARGETS } from '../../utils/analytics';
 import {
@@ -235,7 +236,10 @@ export default function ProductScatterChart({
     <section className="surface-card" aria-label="Visual 4 Portofolio 35 Produk">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Portofolio Produk: Revenue vs Margin</h3>
+          <h3 className="chart-insight">
+            <ChartScatter size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Portofolio Produk: Revenue vs Margin
+          </h3>
           <p className="chart-subtitle">
             <span>
               Colorbuds menyumbang 21% laba (margin 53,4%), sedangkan Lego Bricks beromzet #1 namun bermargin 12,5%

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { MapPin } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import {
   formatCurrencyCompact,
@@ -228,11 +229,14 @@ export default function LocationDrilldownChart({
     <section className="surface-card" aria-label="Visual 3 Perbandingan Lokasi Kota dan Toko">
       <div className="chart-card-head chart-card-head-stack">
         <div className="chart-titles">
-          <h3 className="chart-insight">Performa per Lokasi, Kota &amp; Toko</h3>
+          <h3 className="chart-insight">
+            <MapPin size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Performa per Lokasi, Kota &amp; Toko
+          </h3>
         </div>
 
+        {/* Level 1 Dimension Selector */}
         <div className="chart-controls">
-          {/* Level 1 Dimension Selector */}
           <div className="pill-toggle-group" role="group" aria-label="Pilih dimensi">
             {DIMENSIONS.map((d) => (
               <button
@@ -245,7 +249,9 @@ export default function LocationDrilldownChart({
               </button>
             ))}
           </div>
+        </div>
 
+        <div className="chart-controls">
           {/* Contextual Sub-Toggle */}
           {!isDrilled && dimension === 'location' && metric !== 'marginPct' && (
             <div className="pill-toggle-group" role="group" aria-label="Mode agregasi lokasi">
@@ -334,7 +340,7 @@ export default function LocationDrilldownChart({
         )}
       </div>
 
-      <p className="chart-footnote">
+      <p className="chart-insight-note">
         Gerai Airport (3 toko) menghasilkan rata-rata profit per toko 62% lebih tinggi dari lokasi lain.
       </p>
     </section>

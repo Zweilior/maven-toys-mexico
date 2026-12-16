@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, ClipboardList, Search } from 'lucide-react';
 import { STOCK_STATUS_META, STOCK_STATUS_ORDER } from '../../utils/analytics';
 import {
   formatCurrencyFull,
@@ -71,7 +71,10 @@ export default function DiagnosticTable({
     <section className="surface-card" aria-label="Visual 8 Tabel Prioritas Diagnostik">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Daftar Prioritas Restock SKU–Toko</h3>
+          <h3 className="chart-insight">
+            <ClipboardList size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Daftar Prioritas Restock SKU–Toko
+          </h3>
           <p className="chart-subtitle">
             <span>
               Default menampilkan pasangan Zero Stock &amp; Kritis (&lt;7 hari) urut permintaan 91 hari tertinggi

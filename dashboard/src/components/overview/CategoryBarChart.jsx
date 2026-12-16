@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { ChartBar } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import {
   formatCurrencyCompact,
@@ -156,7 +157,10 @@ export default function CategoryBarChart({
     <section className="surface-card" aria-label="Visual 2 Performa Kategori Produk">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Performa per Kategori Produk</h3>
+          <h3 className="chart-insight">
+            <ChartBar size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Performa per Kategori Produk
+          </h3>
         </div>
 
         <div className="chart-controls">

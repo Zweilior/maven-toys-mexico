@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { Target } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import { TARGETS } from '../../utils/analytics';
 import {
@@ -254,7 +255,10 @@ export default function TargetLollipopChart({
     <section className="surface-card" aria-label="Visual 7 Kepatuhan Target Stock Cover">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Kepatuhan Target Stock Cover</h3>
+          <h3 className="chart-insight">
+            <Target size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Kepatuhan Target Stock Cover
+          </h3>
           <p className="chart-subtitle">
             <span>14 dari 50 toko gagal target 14 hari — termasuk tipe lokasi Airport (12,7 hari)</span>
           </p>

@@ -305,6 +305,10 @@
 }
 
 .btn-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   height: 38px;
   padding: 0 16px;
   border-radius: var(--radius-control);
@@ -524,9 +528,9 @@
 }
 
 .kpi-card:hover {
-  transform: translateY(-1px);
+  transform: translateY(-4px) scale(1.012);
   box-shadow: var(--shadow-card-hover);
-  border-color: var(--border-default);
+  border-color: var(--cobalt-200);
 }
 
 .kpi-card.accent-top {
@@ -537,13 +541,10 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  gap: 10px;
+  gap: 8px;
 }
 
 .kpi-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -652,11 +653,19 @@
 }
 
 .chart-insight {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--text-primary);
   line-height: 1.35;
+}
+
+.chart-title-icon {
+  color: var(--cobalt-600);
+  flex-shrink: 0;
 }
 
 .chart-subtitle {
@@ -893,7 +902,12 @@
 }
 
 .d3-bar-interactive:hover {
-  filter: brightness(0.95);
+  filter: brightness(0.84) saturate(1.22);
+}
+
+.dist-bar.d3-bar-interactive:hover {
+  opacity: 1;
+  filter: brightness(0.76) saturate(1.15);
 }
 
 /* ---------- Floating Tooltip (Vessa Style) ---------- */
