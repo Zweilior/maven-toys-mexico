@@ -9,6 +9,7 @@ import {
   formatPercent,
 } from '../../utils/formatters';
 import EmptyState from '../common/EmptyState';
+import { buildCategoryInsight } from '../../utils/categoryInsight';
 
 const METRICS = [
   { id: 'grossProfit', label: 'Gross Profit' },
@@ -188,9 +189,7 @@ export default function CategoryBarChart({
       </div>
 
       <div className="chart-footnote">
-        <span className="chart-insight-note">
-          Toys memimpin omzet, tetapi Electronics hampir menyamai laba berkat margin 44,6%
-        </span>
+        <span className="chart-insight-note">{buildCategoryInsight(data, metric)}</span>
         {activeCategory !== 'ALL' && (
           <span className="badge badge-cobalt">Cross-Filter: {activeCategory}</span>
         )}

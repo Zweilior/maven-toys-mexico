@@ -148,8 +148,14 @@ export default function InventoryTreemapChart({
           ? d.data.label.replace(/^Maven Toys\s+/i, '')
           : d.data.label;
 
-      const fontSize = w > 125 ? 12 : w > 95 ? 10.5 : 9.5;
-      const maxChars = Math.max(6, Math.floor((w - 14) / (fontSize * 0.56)));
+      const baseFontSize = w > 125 ? 12 : w > 95 ? 10.5 : 9.5;
+      const charsFor = (fs) => Math.max(1, Math.floor((w - 14) / (fs * 0.56)));
+      // Perkecil font (minimum 8,5) agar nama utuh muat sebelum dipotong
+      let fontSize = baseFontSize;
+      while (fontSize > 8.5 && labelText.length > charsFor(fontSize) && !(labelText.includes(' ') && h >= 58)) {
+        fontSize -= 0.5;
+      }
+      const maxChars = charsFor(fontSize);
       const lines = [];
       if (labelText.length > maxChars && labelText.includes(' ') && h >= 58) {
         const words = labelText.split(' ');
@@ -166,9 +172,12 @@ export default function InventoryTreemapChart({
         if (line2) {
           lines.push(line2.length > maxChars ? `${line2.slice(0, maxChars - 1)}…` : line2);
         }
-      } else {
-        lines.push(labelText.length > maxChars ? `${labelText.slice(0, maxChars - 1)}…` : labelText);
+      } else if (labelText.length <= maxChars) {
+        lines.push(labelText);
+      } else if (maxChars >= labelText.length * 0.75) {
+        lines.push(`${labelText.slice(0, maxChars - 1)}…`);
       }
+      // Jika nama hanya terlihat sepotong (<75%), label disembunyikan; tooltip tetap menampilkan nama lengkap.
 
       lines.forEach((ln, idx) => {
         group

@@ -10,6 +10,7 @@ import {
   formatInteger,
   formatPercent,
 } from '../../utils/formatters';
+import { placeLabels } from '../../utils/labelPlacement';
 import EmptyState from '../common/EmptyState';
 
 const FEATURED_LABELS = new Set(['Colorbuds', 'Lego Bricks', 'Action Figure']);
@@ -213,23 +214,28 @@ export default function ProductScatterChart({
       new Map(labelTargets.map((d) => [d.productId, d])).values()
     ).slice(0, 4);
 
+    // Posisi label dihitung dengan penghindaran tabrakan (lihat utils/labelPlacement.js)
+    const labelLayout = placeLabels(
+      uniqueTargets.map((d) => ({
+        x: x(d.revenue),
+        y: y(d.marginPct),
+        r: r(d.units),
+        text: `${d.productName} (${formatPercent(d.marginPct, 1)})`,
+      })),
+      { innerW }
+    ).map((pos, i) => ({ ...pos, marginPct: uniqueTargets[i].marginPct }));
+
     g.selectAll('.scatter-label')
-      .data(uniqueTargets)
+      .data(labelLayout)
       .join('text')
-      .attr('x', (d) => {
-        const px = x(d.revenue);
-        return px > innerW - 95 ? px - r(d.units) - 5 : px;
-      })
-      .attr('y', (d) => {
-        const py = y(d.marginPct);
-        return py < 22 ? py + r(d.units) + 12 : py - r(d.units) - 5;
-      })
-      .attr('text-anchor', (d) => (x(d.revenue) > innerW - 95 ? 'end' : 'middle'))
+      .attr('x', (d) => d.x)
+      .attr('y', (d) => d.y)
+      .attr('text-anchor', (d) => d.anchor)
       .attr('font-size', 10.5)
       .attr('font-weight', 700)
       .attr('fill', (d) => (d.marginPct < TARGETS.marginPct ? '#B91C1C' : '#0F172A'))
       .style('pointer-events', 'none')
-      .text((d) => `${d.productName} (${formatPercent(d.marginPct, 1)})`);
+      .text((d) => d.text);
   }, [points, avgRevenue, avgMarginPct, refMode, activeCategory, width, hasData, onSelectCategory, onTooltip]);
 
   return (
