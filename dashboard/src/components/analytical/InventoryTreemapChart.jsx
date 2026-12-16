@@ -78,7 +78,7 @@ export default function InventoryTreemapChart({
         const d = leaf.data;
         const bandText =
           d.healthBand === 'critical'
-            ? 'Kritis (<14 hari)'
+            ? 'Di bawah target (<14 hari)'
             : d.healthBand === 'healthy'
               ? 'Sehat (14–60 hari)'
               : d.healthBand === 'overstock'
@@ -283,7 +283,7 @@ export default function InventoryTreemapChart({
         <div className="chart-legend">
           <span className="legend-item">
             <span className="legend-swatch" style={{ backgroundColor: '#FEE2E2', border: '1px solid #EF4444' }} />
-            Kritis (&lt;14h)
+            Di bawah target (&lt;14h)
           </span>
           <span className="legend-item">
             <span className="legend-swatch" style={{ backgroundColor: '#DCFCE7', border: '1px solid #22C55E' }} />

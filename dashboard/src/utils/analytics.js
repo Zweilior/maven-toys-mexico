@@ -4,11 +4,14 @@
  */
 
 export const TARGETS = {
-  monthlyRevenue: 773_600, // USD 773.600/bulan (baseline Jan-Sep 2018)
-  marginPct: 29.5, // >= 29,5% (acuan Jan-Sep 2017)
-  zeroStockRatePct: 2.7, // <= 2,7%
-  stockCoverOverall: 20, // >= 20 hari agregat
-  stockCoverStore: 14, // >= 14 hari tiap toko
+  monthlyRevenue: 773_600, // KPI 1: >= USD 773.600/bulan (baseline Jan-Sep 2018)
+  monthlyGrossProfit: 228_200, // KPI 2: >= USD 228.200/bulan (= 773.600 x 29,5%)
+  marginPct: 29.5, // KPI 3: >= 29,5% (acuan Jan-Sep 2017)
+  monthlyUnits: 60_119, // KPI 4: >= 60.119 unit/bulan (baseline Jan-Sep 2018)
+  zeroStockRatePct: 2.7, // KPI 5: <= 2,7%
+  stockCoverOverall: 20, // KPI 6: >= 20 hari agregat
+  stockCoverStore: 14, // KPI 6: >= 14 hari tiap toko
+  inventoryValueMax: 313_000, // KPI 7: <= USD 313.000 (batas indikatif simulasi, bukan target historis)
 };
 
 export const CATEGORY_COLORS = {
@@ -95,6 +98,8 @@ export function classifyStockHealth(stockOnHand, stockCoverDays) {
 
 /**
  * Classifies aggregate Stock Cover (Treemap & group summaries) into 3 health bands + no_sales.
+ * Band 'critical' di sini = di bawah target 14 hari (ditampilkan sebagai "Di bawah target"),
+ * berbeda dari status 'critical' per pasangan toko-produk (<7 hari) pada Tab 3.
  */
 export function classifyAggregateStockHealth(stockCoverDays) {
   if (stockCoverDays === null || !Number.isFinite(stockCoverDays)) return 'no_sales';
@@ -289,6 +294,8 @@ export function computeKpis(filteredSales, filteredInv) {
 
   const monthCount = activeMonths.size;
   const avgMonthlyRevenue = monthCount > 0 ? revenue / monthCount : null;
+  const avgMonthlyGrossProfit = monthCount > 0 ? grossProfit / monthCount : null;
+  const avgMonthlyUnits = monthCount > 0 ? unitsSold / monthCount : null;
   const grossProfitMarginPct = revenue > 0 ? (grossProfit / revenue) * 100 : null;
 
   let zeroStockCount = 0;
@@ -343,6 +350,8 @@ export function computeKpis(filteredSales, filteredInv) {
     transactions,
     monthCount,
     avgMonthlyRevenue,
+    avgMonthlyGrossProfit,
+    avgMonthlyUnits,
     invRowCount,
     zeroStockCount,
     zeroStockRatePct,

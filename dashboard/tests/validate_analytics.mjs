@@ -1,6 +1,6 @@
 /**
  * Automated verification of dashboard/src/utils/analytics.js against data/final/
- * Covers TC-01, TC-02, TC-03, TC-04, TC-05, and TC-08 from docs/testing.md.
+ * Covers TC-01, TC-02, TC-03, TC-04, TC-05, TC-08, and TC-11 from docs/testing.md.
  * Run: node dashboard/tests/validate_analytics.mjs
  */
 import fs from 'node:fs';
@@ -8,6 +8,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import {
+  TARGETS,
   buildNormalizedDataset,
   computeCategoryBreakdown,
   computeDiagnosticRows,
@@ -194,4 +195,39 @@ assert.equal(emptyKpis.grossProfitMarginPct, null);
 assert.equal(emptyKpis.stockCoverDays, null);
 assert.equal(emptyKpis.zeroStockRatePct, null);
 
-console.log('ALL ANALYTICS & TEST SCENARIO CHECKS PASSED (TC-01..TC-05, TC-08)');
+// TC-11: Target 7 KPI sesuai Tugas 1 dan perbandingan target memakai rata-rata per bulan
+assert.deepEqual(
+  TARGETS,
+  {
+    monthlyRevenue: 773600,
+    monthlyGrossProfit: 228200,
+    marginPct: 29.5,
+    monthlyUnits: 60119,
+    zeroStockRatePct: 2.7,
+    stockCoverOverall: 20,
+    stockCoverStore: 14,
+    inventoryValueMax: 313000,
+  },
+  'TARGETS tidak sesuai Tugas 1',
+);
+assert.equal(fullKpis.monthCount, 21, 'Month count (21 bulan) mismatch');
+assert.equal(
+  fullKpis.avgMonthlyGrossProfit.toFixed(2),
+  (fullKpis.grossProfit / 21).toFixed(2),
+  'Avg monthly Gross Profit mismatch',
+);
+assert.equal(fullKpis.avgMonthlyUnits.toFixed(2), (fullKpis.unitsSold / 21).toFixed(2), 'Avg monthly Units mismatch');
+// Baseline Jan-Sep 2018 = dasar penetapan target KPI 1, 2, dan 4
+const base2018 = computeKpis(
+  filterSales(dataset.salesRows, { ...fullFilters, startMonth: '2018-01', endMonth: '2018-09' }),
+  allInv,
+);
+assert.equal(base2018.monthCount, 9);
+assert.equal(base2018.avgMonthlyRevenue.toFixed(0), '773564', 'Baseline revenue/bulan mismatch');
+assert.equal(base2018.avgMonthlyGrossProfit.toFixed(0), '202694', 'Baseline Gross Profit/bulan mismatch');
+assert.equal(base2018.avgMonthlyUnits.toFixed(0), '60119', 'Baseline Units/bulan mismatch');
+assert.equal(base2018.grossProfitMarginPct.toFixed(1), '26.2', 'Baseline margin mismatch');
+// Inventory Value saat ini berada di bawah batas indikatif US$313.000
+assert.ok(fullKpis.inventoryValue <= TARGETS.inventoryValueMax, 'Inventory Value melebihi batas');
+
+console.log('ALL ANALYTICS & TEST SCENARIO CHECKS PASSED (TC-01..TC-05, TC-08, TC-11)');
