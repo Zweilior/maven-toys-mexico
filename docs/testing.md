@@ -51,7 +51,7 @@ Pengujian otomatis dijalankan setelah implementasi React + D3.js selesai di `das
 | Pemeriksaan | Perintah Uji | Hasil Aktual | Status |
 |---|---|---|---|
 | Sinkronisasi CSV `public/data/` vs `data/final/` | Perbandingan hash SHA-256 5 file CSV | 5/5 file identik (`sameHash=True`) | Pass |
-| Logika KPI & skenario filter (`TC-01`–`TC-05`, `TC-08`) | `node dashboard/tests/validate_analytics.mjs` | `ALL ANALYTICS & TEST SCENARIO CHECKS PASSED` | Pass |
+| Logika KPI & skenario filter (`TC-01`–`TC-05`, `TC-08`, `TC-11`) | `node dashboard/tests/validate_analytics.mjs` | `ALL ANALYTICS & TEST SCENARIO CHECKS PASSED (TC-01..TC-05, TC-08, TC-11)` | Pass |
 | Linting kode frontend | `npm run lint` (`eslint .`) | Selesai tanpa error (`exit code 0`) | Pass |
 | Production build Vite + React + D3 | `npm run build` (`vite build`) | `2.263` modul terkompilasi dalam `2,76s` (`dist/` terbentuk) | Pass |
 
@@ -70,6 +70,19 @@ Skenario uji interaksi dan tampilan untuk 3 tab dashboard (`Executive Overview`,
 | TC-08 | Empty State Filter (`Saltillo` + `Airport`) | Tidak terjadi `NaN`/error; komponen `EmptyState` & tombol Reset Filter tampil | Logika aman (`null`) lolos di `validate_analytics.mjs`; tampilan visual `EmptyState` di browser belum dicek | Pending (UI) |
 | TC-09 | Keterbacaan, Aksesibilitas & Judul Insight | Judul insight, label sumbu, legenda, badge `Snapshot 30 Sep 2018`, dan kontras warna terbaca tanpa tumpang tindih | Kontras, hierarki, dan badge `Snapshot 30 Sep 2018` jelas; **temuan UX minor:** label `Magic Sand` dan `Lego Bricks (12,5%)` bertumpuk di Scatter Plot Tab 2, dan label `Electro...` terpotong di Treemap | Pass (dengan catatan UX) |
 | TC-10 | Responsivitas Layar (Desktop & Layar Kecil) | Grid filter, KPI, dan grafik SVG tersusun rapi pada 1440px, 1280px, hingga tablet tanpa *overflow* horizontal | Tampilan desktop (`tab1`–`tab3`) rapi tanpa overflow; tampilan layar sempit/tablet belum dicek | Pending (UI) |
+| TC-11 | Kesesuaian target KPI dengan Tugas 1 dan perbandingan target berbasis rata-rata per bulan | `TARGETS` berisi 8 nilai sesuai Tugas 1 (Revenue `773.600`; Gross Profit `228.200`; Margin `29,5%`; Units `60.119`; Zero Stock `2,7%`; Stock Cover `20` dan `14` hari; Inventory Value `313.000`). Baseline Jan–Sep 2018 menghasilkan Revenue `773.564`/bln, Gross Profit `202.694`/bln, Units `60.119`/bln, dan Margin `26,2%`. Inventory Value saat ini (`USD 300.209,58`) tidak melebihi batas | Seluruh pernyataan `assert` lulus di `validate_analytics.mjs`. Kartu KPI 2, 4, dan 7 menampilkan target; status target disembunyikan saat filter toko, kota, atau kategori aktif | Pass |
+
+### 3.4 Audit Kesesuaian Dashboard terhadap Tugas 1 (KPI & Target)
+
+Audit membandingkan kode dashboard dengan Kamus KPI dan target pada Tugas 1.
+
+| Temuan | Dampak | Tindak Lanjut | Status |
+|---|---|---|---|
+| Target KPI 2 (Gross Profit `USD 228.200`/bln), KPI 4 (Units Sold `60.119`/bln), dan KPI 7 (Inventory Value `≤ USD 313.000`) belum ada di `TARGETS` dan belum tampil di kartu | Tiga dari tujuh KPI tidak dapat dibandingkan dengan targetnya | Lengkapi `TARGETS` di `analytics.js`; tambahkan rata-rata bulanan Gross Profit dan Units pada `computeKpis`; tampilkan target di `KpiSection.jsx` | Selesai, diuji di `TC-11` |
+| Jenis KPI (Hasil atau Pendorong) tidak terlihat di antarmuka | Pembaca tidak dapat membedakan KPI hasil dan pendorong | Tambahkan label jenis KPI pada setiap kartu | Selesai |
+| Rata-rata Revenue baseline (`USD 773.564`) tampil "belum tercapai" terhadap target `USD 773.600` | Baseline sendiri terbaca gagal | Bandingkan Revenue yang dibulatkan ke ratusan terdekat | Selesai |
+| Periode bawaan 21 bulan dibandingkan dengan target berbasis baseline Jan–Sep 2018 | Status target pada tampilan awal dapat menyesatkan | Tambahkan keterangan baseline di bawah judul Profitability; pengguna dapat menyaring periode ke Jan–Sep 2018 | Selesai |
+| Ambang status stok treemap Tab 2 (`Kritis < 14 hari`) berbeda dengan Tab 3 (`Kritis < 7 hari`) | Istilah "Kritis" tidak seragam antar-tab | Ubah label treemap dari "Kritis" menjadi "Di bawah target (<14 hari)" pada legenda dan tooltip; ambang 14 hari tetap karena sesuai target Stock Cover per toko | Selesai |
 
 ## 4. Evaluasi Tampilan & Pengalaman Pengguna (UX)
 Hasil pemeriksaan tampilan dari 3 screenshot (`visualizations/screenshots/`):
