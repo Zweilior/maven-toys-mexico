@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { ChartBarStacked } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import {
   formatCurrencyFull,
@@ -64,9 +65,12 @@ export default function StockDistributionChart({
       .call((axisG) => axisG.select('.domain').remove())
       .selectAll('text')
       .attr('fill', (k) => {
-        const item = byKey.get(k);
-        if (activeStatusFilter === k) return '#0F172A';
-        return item?.textColor ?? '#334155';
+        if (activeStatusFilter === k) return 'var(--text-primary)';
+        if (k === 'zero_stock') return 'var(--danger-text)';
+        if (k === 'critical' || k === 'warning') return 'var(--warn-text)';
+        if (k === 'healthy') return 'var(--ok-text)';
+        if (k === 'overstock') return 'var(--overstock-text)';
+        return 'var(--text-secondary)';
       })
       .attr('font-weight', (k) => (activeStatusFilter === k ? 700 : 600))
       .attr('font-size', 11.5)
@@ -81,7 +85,7 @@ export default function StockDistributionChart({
       .attr('width', innerW)
       .attr('height', y.bandwidth())
       .attr('rx', 6)
-      .attr('fill', '#F1F5F9');
+      .attr('fill', 'var(--chart-track)');
 
     const isHighlighted = (key) => {
       if (activeStatusFilter === 'ALL') return true;
@@ -101,8 +105,6 @@ export default function StockDistributionChart({
       .attr('rx', 6)
       .attr('fill', (d) => d.color)
       .attr('opacity', (d) => (isHighlighted(d.key) ? 0.92 : 0.3))
-      .attr('stroke', (d) => (activeStatusFilter === d.key ? '#0F172A' : 'none'))
-      .attr('stroke-width', 1.5)
       .on('click', (_, d) => {
         onSelectStatus(activeStatusFilter === d.key ? 'priority' : d.key);
       })
@@ -142,7 +144,7 @@ export default function StockDistributionChart({
       .attr('y', (d) => (y(d.key) ?? 0) + y.bandwidth() / 2 + 4)
       .attr('font-size', 11)
       .attr('font-weight', (d) => (isHighlighted(d.key) ? 700 : 500))
-      .attr('fill', (d) => (isHighlighted(d.key) ? '#0F172A' : '#94A3B8'))
+      .attr('fill', (d) => (isHighlighted(d.key) ? 'var(--text-primary)' : 'var(--text-faint)'))
       .text((d) => `${formatInteger(d.count)} (${formatPercent(d.pct, 1)})`);
   }, [data, activeStatusFilter, totalPairs, width, hasData, onSelectStatus, onTooltip]);
 
@@ -150,7 +152,10 @@ export default function StockDistributionChart({
     <section className="surface-card" aria-label="Visual 6 Distribusi Kesehatan Stok">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Distribusi Status Kesehatan Stok</h3>
+          <h3 className="chart-insight">
+            <ChartBarStacked size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Distribusi Status Kesehatan Stok
+          </h3>
           <p className="chart-subtitle">
             <span>Seluruh 77 pasangan stok nol masih aktif terjual (~82 unit/hari), plus 290 pasangan kritis &lt;7 hari</span>
           </p>

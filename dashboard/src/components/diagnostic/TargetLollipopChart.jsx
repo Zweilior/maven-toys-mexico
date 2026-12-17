@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { Target } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import { TARGETS } from '../../utils/analytics';
 import {
@@ -76,11 +77,11 @@ export default function TargetLollipopChart({
             return lbl.length > 22 ? `${lbl.slice(0, 20)}…` : lbl;
           })
       )
-      .call((axisG) => axisG.select('.domain').attr('stroke', '#CBD5E1'))
+      .call((axisG) => axisG.select('.domain').attr('stroke', 'var(--border-default)'))
       .selectAll('text')
       .attr('fill', (k) => {
         const d = byKey.get(k);
-        return d && d.stockCoverDays < TARGETS.stockCoverStore ? '#991B1B' : '#334155';
+        return d && d.stockCoverDays < TARGETS.stockCoverStore ? 'var(--danger-text)' : 'var(--text-secondary)';
       })
       .attr('font-weight', (k) => {
         const d = byKey.get(k);
@@ -221,7 +222,7 @@ export default function TargetLollipopChart({
       .attr('cy', (d) => (y(d.key) ?? 0) + y.bandwidth() / 2)
       .attr('r', mode === 'store' ? 5 : 6.5)
       .attr('fill', (d) => getColor(d.stockCoverDays))
-      .attr('stroke', '#FFFFFF')
+      .attr('stroke', 'var(--bg-card)')
       .attr('stroke-width', 1.8);
 
     // Value label with crisp white halo so labels near 14h never clash with dashed reference line
@@ -234,7 +235,7 @@ export default function TargetLollipopChart({
       .attr('font-weight', 700)
       .attr('fill', (d) => getColor(d.stockCoverDays))
       .attr('paint-order', 'stroke')
-      .attr('stroke', '#FFFFFF')
+      .attr('stroke', 'var(--bg-card)')
       .attr('stroke-width', 4.5)
       .attr('stroke-linejoin', 'round')
       .text((d) => `${d.stockCoverDays.toFixed(1).replace('.', ',')}h`);
@@ -254,7 +255,10 @@ export default function TargetLollipopChart({
     <section className="surface-card" aria-label="Visual 7 Kepatuhan Target Stock Cover">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Kepatuhan Target Stock Cover</h3>
+          <h3 className="chart-insight">
+            <Target size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Kepatuhan Target Stock Cover
+          </h3>
           <p className="chart-subtitle">
             <span>14 dari 50 toko gagal target 14 hari — termasuk tipe lokasi Airport (12,7 hari)</span>
           </p>

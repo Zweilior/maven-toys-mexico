@@ -58,6 +58,26 @@ export default function App() {
   const [tableSortKey, setTableSortKey] = useState('units91d');
   const [tableSortDir, setTableSortDir] = useState('desc');
   const [tooltip, setTooltip] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('maven-toys-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('maven-toys-theme', theme);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -190,6 +210,31 @@ export default function App() {
       setFilters((prev) => ({ ...prev, city: 'ALL', storeId: 'ALL' }));
     }
   }, [treemapMode]);
+
+  const handleSelectStatus = useCallback((nextStatus) => {
+    setTooltip(null);
+    setTableStatusFilter(nextStatus);
+  }, []);
+
+  const handleDrillIntoParent = useCallback((parent) => {
+    setTooltip(null);
+    setDrillSelectedParent(parent);
+  }, []);
+
+  const handleClearDrill = useCallback(() => {
+    setTooltip(null);
+    setDrillSelectedParent(null);
+  }, []);
+
+  const handleSelectStore = useCallback(
+    (nextStoreId) => handleUpdateFilter({ storeId: nextStoreId }),
+    [handleUpdateFilter]
+  );
+
+  const handleSelectLocation = useCallback(
+    (nextLocation) => handleUpdateFilter({ location: nextLocation }),
+    [handleUpdateFilter]
+  );
 
   // Derived filtered facts
   const filteredSales = useMemo(
@@ -337,7 +382,12 @@ export default function App() {
   return (
     <main className="dashboard-shell">
       {/* Kerangka Persisten: Header & Navigasi 3 Tab */}
-      <HeaderNav activeTab={activeTab} onChangeTab={handleTabChange} />
+      <HeaderNav
+        activeTab={activeTab}
+        onChangeTab={handleTabChange}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
 
       {/* Kerangka Persisten: Global Filter Bar */}
       <GlobalFilterBar
@@ -413,14 +463,8 @@ export default function App() {
             onAggModeChange={setDrillAggMode}
             onStoreOrderChange={setDrillStoreOrder}
             onMetricChange={setDrillMetric}
-            onDrillIntoParent={(parent) => {
-              setTooltip(null);
-              setDrillSelectedParent(parent);
-            }}
-            onClearDrill={() => {
-              setTooltip(null);
-              setDrillSelectedParent(null);
-            }}
+            onDrillIntoParent={handleDrillIntoParent}
+            onClearDrill={handleClearDrill}
             onJumpToStoreDiagnostic={handleJumpToStoreDiagnostic}
             onTooltip={setTooltip}
             onReset={handleResetAll}
@@ -470,10 +514,7 @@ export default function App() {
               data={stockDistribution}
               activeStatusFilter={tableStatusFilter}
               totalPairs={filteredInv.length}
-              onSelectStatus={(nextStatus) => {
-                setTooltip(null);
-                setTableStatusFilter(nextStatus);
-              }}
+              onSelectStatus={handleSelectStatus}
               onTooltip={setTooltip}
               onReset={handleResetAll}
             />
@@ -487,8 +528,8 @@ export default function App() {
                 setTooltip(null);
                 setLollipopMode(nextMode);
               }}
-              onSelectStore={(nextStoreId) => handleUpdateFilter({ storeId: nextStoreId })}
-              onSelectLocation={(nextLocation) => handleUpdateFilter({ location: nextLocation })}
+              onSelectStore={handleSelectStore}
+              onSelectLocation={handleSelectLocation}
               onTooltip={setTooltip}
               onReset={handleResetAll}
             />

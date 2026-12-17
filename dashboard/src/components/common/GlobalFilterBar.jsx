@@ -1,3 +1,4 @@
+import { RotateCw } from 'lucide-react';
 import { STOCK_STATUS_META } from '../../utils/analytics';
 
 export default function GlobalFilterBar({
@@ -184,7 +185,8 @@ export default function GlobalFilterBar({
             disabled={!hasActiveFilters}
             onClick={onResetAll}
           >
-            Reset Filter
+            <RotateCw size={14} strokeWidth={2.2} aria-hidden="true" />
+            <span>Reset</span>
           </button>
         </div>
       </div>

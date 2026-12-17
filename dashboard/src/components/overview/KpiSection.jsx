@@ -13,24 +13,23 @@ import {
   formatCurrencyFull,
   formatDays,
   formatInteger,
-  formatNumber,
   formatPercent,
 } from '../../utils/formatters';
 
 const ICON_TONES = {
-  cobalt: { background: '#eff6ff', color: '#2563eb' },
-  emerald: { background: '#ecfdf5', color: '#16a34a' },
-  indigo: { background: '#eef2ff', color: '#4f46e5' },
-  teal: { background: '#f0fdfa', color: '#0d9488' },
-  danger: { background: '#fef2f2', color: '#dc2626' },
-  amber: { background: '#fffbeb', color: '#d97706' },
-  sky: { background: '#f0f9ff', color: '#0284c7' },
+  cobalt: { color: '#2563eb' },
+  emerald: { color: '#16a34a' },
+  indigo: { color: '#4f46e5' },
+  teal: { color: '#0d9488' },
+  danger: { color: '#dc2626' },
+  amber: { color: '#d97706' },
+  sky: { color: '#0284c7' },
 };
 
 function KpiIcon({ icon: Icon, tone }) {
   return (
     <span className="kpi-icon" style={ICON_TONES[tone]} aria-hidden="true">
-      <Icon size={16} strokeWidth={1.9} />
+      <Icon size={18} strokeWidth={2} />
     </span>
   );
 }
@@ -97,7 +96,7 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             </div>
             <div className="kpi-footer">
               {hasSales && kpis.avgMonthlyRevenue !== null && !hasDimensionFilter ? (
-                <span className={`kpi-target-text tabular-nums ${revMeetsTarget ? 'is-ok' : 'is-warn'}`}>
+                <span className={`kpi-target-text tabular-nums ${revMeetsTarget ? 'is-ok' : 'is-danger'}`}>
                   Target ≥ 773,6K/bln
                 </span>
               ) : (
@@ -118,12 +117,12 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             </div>
             <div className="kpi-sub tabular-nums">
               {hasSales && kpis.avgMonthlyGrossProfit !== null
-                ? `Rata-rata: ${formatCurrencyCompact(kpis.avgMonthlyGrossProfit, 1)}/bln · Biaya pokok: ${formatCurrencyCompact(kpis.cost, 2)}`
+                ? `Rata-rata: ${formatCurrencyCompact(kpis.avgMonthlyGrossProfit, 1)}/bln`
                 : 'Tidak ada data penjualan'}
             </div>
             <div className="kpi-footer">
               {hasSales && kpis.avgMonthlyGrossProfit !== null && !hasDimensionFilter ? (
-                <span className={`kpi-target-text tabular-nums ${gpMeetsTarget ? 'is-ok' : 'is-warn'}`}>
+                <span className={`kpi-target-text tabular-nums ${gpMeetsTarget ? 'is-ok' : 'is-danger'}`}>
                   Target ≥ {formatCurrencyCompact(TARGETS.monthlyGrossProfit, 1).replace('USD ', '')}/bln
                 </span>
               ) : (
@@ -146,16 +145,9 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             </div>
             <div className="kpi-footer">
               {hasSales ? (
-                <>
-                  <span className={`kpi-target-text ${marginMeetsTarget ? 'is-ok' : 'is-warn'}`}>
-                    Target ≥ 29,5%
-                  </span>
-                  <span className="kpi-target-note tabular-nums">
-                    {marginMeetsTarget
-                      ? `+${formatNumber(kpis.grossProfitMarginPct - TARGETS.marginPct, 2)} pp`
-                      : `${formatNumber(kpis.grossProfitMarginPct - TARGETS.marginPct, 2)} pp`}
-                  </span>
-                </>
+                <span className={`kpi-target-text ${marginMeetsTarget ? 'is-ok' : 'is-danger'}`}>
+                  Target ≥ 29,5%
+                </span>
               ) : (
                 <span className="kpi-target-note">Target ≥ 29,5%</span>
               )}
@@ -174,12 +166,12 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             </div>
             <div className="kpi-sub tabular-nums">
               {hasSales && kpis.avgMonthlyUnits !== null
-                ? `Rata-rata: ${formatInteger(kpis.avgMonthlyUnits)}/bln · ${formatInteger(kpis.transactions)} transaksi`
+                ? `Rata-rata: ${formatInteger(kpis.avgMonthlyUnits)}/bln`
                 : 'Tidak ada transaksi'}
             </div>
             <div className="kpi-footer">
               {hasSales && kpis.avgMonthlyUnits !== null && !hasDimensionFilter ? (
-                <span className={`kpi-target-text tabular-nums ${unitsMeetTarget ? 'is-ok' : 'is-warn'}`}>
+                <span className={`kpi-target-text tabular-nums ${unitsMeetTarget ? 'is-ok' : 'is-danger'}`}>
                   Target ≥ {formatInteger(TARGETS.monthlyUnits)}/bln
                 </span>
               ) : (
@@ -216,14 +208,9 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             </div>
             <div className="kpi-footer">
               {hasInv ? (
-                <>
-                  <span className={`kpi-target-text ${zeroMeetsTarget ? 'is-ok' : 'is-danger'}`}>
-                    Target ≤ 2,7%
-                  </span>
-                  <span className="kpi-target-note">
-                    {zeroMeetsTarget ? 'Memenuhi target' : 'Belum tercapai'}
-                  </span>
-                </>
+                <span className={`kpi-target-text ${zeroMeetsTarget ? 'is-ok' : 'is-danger'}`}>
+                  Target ≤ 2,7%
+                </span>
               ) : (
                 <span className="kpi-target-note">Target ≤ 2,7%</span>
               )}
@@ -244,7 +231,7 @@ export default function KpiSection({ kpis, hasDimensionFilter }) {
             <div className="kpi-footer">
               {hasInv ? (
                 <>
-                  <span className={`kpi-target-text ${coverMeetsTarget ? 'is-ok' : 'is-warn'}`}>
+                  <span className={`kpi-target-text ${coverMeetsTarget ? 'is-ok' : 'is-danger'}`}>
                     Target ≥ 20 hari
                   </span>
                   <span className="kpi-target-note">

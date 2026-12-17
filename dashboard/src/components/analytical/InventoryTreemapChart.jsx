@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { LayoutGrid } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import {
   formatCurrencyCompact,
@@ -11,10 +12,30 @@ import {
 import EmptyState from '../common/EmptyState';
 
 const HEALTH_STYLE = {
-  critical: { fill: '#FEE2E2', stroke: '#EF4444', title: '#991B1B', sub: '#B91C1C' },
-  healthy: { fill: '#DCFCE7', stroke: '#22C55E', title: '#14532D', sub: '#15803D' },
-  overstock: { fill: '#E0F2FE', stroke: '#0284C7', title: '#0C4A6E', sub: '#0369A1' },
-  no_sales: { fill: '#F1F5F9', stroke: '#94A3B8', title: '#334155', sub: '#64748B' },
+  critical: {
+    fill: 'var(--danger-bg)',
+    stroke: 'var(--danger-fill)',
+    title: 'var(--danger-text)',
+    sub: 'var(--danger-text)',
+  },
+  healthy: {
+    fill: 'var(--ok-bg)',
+    stroke: 'var(--ok-fill)',
+    title: 'var(--ok-text)',
+    sub: 'var(--ok-text)',
+  },
+  overstock: {
+    fill: 'var(--overstock-bg)',
+    stroke: 'var(--overstock-fill)',
+    title: 'var(--overstock-text)',
+    sub: 'var(--overstock-text)',
+  },
+  no_sales: {
+    fill: 'var(--neutral-bg)',
+    stroke: 'var(--neutral-fill)',
+    title: 'var(--neutral-text)',
+    sub: 'var(--text-muted)',
+  },
 };
 
 export default function InventoryTreemapChart({
@@ -225,7 +246,10 @@ export default function InventoryTreemapChart({
     <section className="surface-card" aria-label="Visual 5 Treemap Nilai Persediaan">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">Komposisi Nilai Persediaan &amp; Stock Cover</h3>
+          <h3 className="chart-insight">
+            <LayoutGrid size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            Komposisi Nilai Persediaan &amp; Stock Cover
+          </h3>
           <p className="chart-subtitle">
             <span>Toys menahan 33% modal stok (USD 99,9K), sementara Art &amp; Crafts paling tipis (12,98 hari)</span>
           </p>
@@ -303,7 +327,7 @@ export default function InventoryTreemapChart({
             Overstock (&gt;60h)
           </span>
           <span className="legend-item">
-            <span className="legend-swatch" style={{ backgroundColor: '#F1F5F9', border: '1px solid #94A3B8' }} />
+            <span className="legend-swatch" style={{ backgroundColor: 'var(--neutral-bg)', border: '1px solid var(--neutral-fill)' }} />
             Tanpa Sales 91h
           </span>
         </div>

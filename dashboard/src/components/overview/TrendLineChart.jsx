@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import * as d3 from 'd3';
+import { ChartLine } from 'lucide-react';
 import { useContainerWidth } from '../../hooks/useContainerWidth';
 import { TARGETS } from '../../utils/analytics';
 import {
@@ -134,7 +135,7 @@ export default function TrendLineChart({
         .attr('font-size', 10.5)
         .attr('font-weight', 700)
         .attr('paint-order', 'stroke')
-        .attr('stroke', '#FFFFFF')
+        .attr('stroke', 'var(--bg-card)')
         .attr('stroke-width', 4)
         .attr('stroke-linejoin', 'round')
         .text('Target USD 773,6K/bln');
@@ -157,7 +158,7 @@ export default function TrendLineChart({
         .attr('font-size', 10.5)
         .attr('font-weight', 700)
         .attr('paint-order', 'stroke')
-        .attr('stroke', '#FFFFFF')
+        .attr('stroke', 'var(--bg-card)')
         .attr('stroke-width', 4)
         .attr('stroke-linejoin', 'round')
         .text('Target Margin 29,5%');
@@ -205,7 +206,7 @@ export default function TrendLineChart({
       g.append('path')
         .datum(visibleSeries)
         .attr('fill', 'none')
-        .attr('stroke', '#475569')
+        .attr('stroke', 'var(--text-secondary)')
         .attr('stroke-width', 2)
         .attr('stroke-dasharray', '5 4')
         .attr('d', profitLine);
@@ -219,7 +220,7 @@ export default function TrendLineChart({
       .attr('cx', (d) => x(d.yearMonth))
       .attr('cy', (d) => y(primaryAccessor(d)))
       .attr('r', 3)
-      .attr('fill', '#FFFFFF')
+      .attr('fill', 'var(--bg-card)')
       .attr('stroke', '#2563EB')
       .attr('stroke-width', 2);
 
@@ -228,7 +229,7 @@ export default function TrendLineChart({
       .append('line')
       .attr('y1', 0)
       .attr('y2', innerH)
-      .attr('stroke', '#94A3B8')
+      .attr('stroke', 'var(--text-faint)')
       .attr('stroke-width', 1)
       .attr('stroke-dasharray', '3 3')
       .style('opacity', 0);
@@ -237,15 +238,15 @@ export default function TrendLineChart({
       .append('circle')
       .attr('r', 5)
       .attr('fill', '#2563EB')
-      .attr('stroke', '#FFFFFF')
+      .attr('stroke', 'var(--bg-card)')
       .attr('stroke-width', 2)
       .style('opacity', 0);
 
     const hoverDotProfit = g
       .append('circle')
       .attr('r', 4.5)
-      .attr('fill', '#475569')
-      .attr('stroke', '#FFFFFF')
+      .attr('fill', 'var(--text-secondary)')
+      .attr('stroke', 'var(--bg-card)')
       .attr('stroke-width', 2)
       .style('opacity', 0);
 
@@ -346,7 +347,7 @@ export default function TrendLineChart({
       .attr('width', innerW)
       .attr('height', innerH)
       .attr('rx', 6)
-      .attr('fill', '#F8FAFC')
+      .attr('fill', 'var(--bg-subtle)')
       .attr('stroke', '#E6E8EE');
 
     // Mini sparkline area inside brush
@@ -450,7 +451,10 @@ export default function TrendLineChart({
     <section className="surface-card" aria-label="Visual 1 Tren Bulanan">
       <div className="chart-card-head">
         <div className="chart-titles">
-          <h3 className="chart-insight">{chartTitle}</h3>
+          <h3 className="chart-insight">
+            <ChartLine size={17} strokeWidth={2} className="chart-title-icon" aria-hidden="true" />
+            {chartTitle}
+          </h3>
         </div>
 
         <div className="chart-controls">
@@ -491,7 +495,7 @@ export default function TrendLineChart({
                 Revenue (garis penuh)
               </span>
               <span className="legend-item">
-                <span className="legend-line dashed" style={{ color: '#475569' }} />
+                <span className="legend-line dashed" style={{ color: 'var(--text-secondary)' }} />
                 Gross Profit (garis putus)
               </span>
               {!hasDimensionFilter && (
