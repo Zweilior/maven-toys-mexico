@@ -52,7 +52,7 @@ export default function LocationDrilldownChart({
 
     const rowHeight = effectiveDim === 'location' ? 46 : 34;
     const leftMargin = effectiveDim === 'store' ? Math.min(220, Math.max(150, width * 0.25)) : 165;
-    const rightMargin = width < 640 ? 115 : 185;
+    const rightMargin = width < 640 ? 125 : 205;
     const margin = { top: 8, right: rightMargin, bottom: 20, left: leftMargin };
     const innerH = rows.length * rowHeight;
     const height = innerH + margin.top + margin.bottom;
@@ -191,12 +191,12 @@ export default function LocationDrilldownChart({
       return useAvg ? `${compact} / toko` : compact;
     };
 
-    // Value + Stock Cover labels
+    // Value + Stock Cover labels aligned cleanly in a right column outside the track
     g.selectAll('.drill-val')
       .data(rows)
       .join('text')
       .attr('class', 'tabular-nums')
-      .attr('x', (d) => x(d.displayValue) + 8)
+      .attr('x', innerW + 10)
       .attr('y', (d) => (y(d.key) ?? 0) + y.bandwidth() / 2 + 4)
       .attr('font-size', 11)
       .attr('font-weight', (_, idx) => (idx === 0 ? 700 : 600))

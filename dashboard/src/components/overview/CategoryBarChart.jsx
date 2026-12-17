@@ -137,12 +137,12 @@ export default function CategoryBarChart({
       return formatCurrencyCompact(d[metric], 2).replace('USD ', '$');
     };
 
-    // Value labels
+    // Value labels aligned cleanly in a right column outside the track
     g.selectAll('.bar-val')
       .data(data)
       .join('text')
       .attr('class', 'tabular-nums')
-      .attr('x', (d) => x(d[metric]) + 8)
+      .attr('x', innerW + 10)
       .attr('y', (d) => (y(d.category) ?? 0) + y.bandwidth() / 2 + 4)
       .attr('font-size', 11.5)
       .attr('font-weight', (d, idx) =>
