@@ -1,10 +1,14 @@
+import { Moon, Sun } from 'lucide-react';
+
 const TABS = [
   { id: 'overview', label: 'Overview' },
   { id: 'analytical', label: 'Analytical View' },
   { id: 'diagnostic', label: 'Diagnostic' },
 ];
 
-export default function HeaderNav({ activeTab, onChangeTab }) {
+export default function HeaderNav({ activeTab, onChangeTab, theme = 'light', onToggleTheme }) {
+  const isDark = theme === 'dark';
+
   return (
     <header className="top-header">
       <div className="brand-block">
@@ -38,6 +42,26 @@ export default function HeaderNav({ activeTab, onChangeTab }) {
           );
         })}
       </nav>
+
+      <div className="header-meta">
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isDark}
+          aria-label={isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap'}
+          title={isDark ? 'Mode Gelap (klik untuk Mode Terang)' : 'Mode Terang (klik untuk Mode Gelap)'}
+          className={`theme-toggle${isDark ? ' is-dark' : ''}`}
+          onClick={onToggleTheme}
+        >
+          <span className="theme-toggle-thumb" aria-hidden="true" />
+          <span className={`theme-toggle-icon${!isDark ? ' is-active' : ''}`} aria-hidden="true">
+            <Sun size={15} strokeWidth={2.1} />
+          </span>
+          <span className={`theme-toggle-icon${isDark ? ' is-active' : ''}`} aria-hidden="true">
+            <Moon size={15} strokeWidth={2.1} />
+          </span>
+        </button>
+      </div>
     </header>
   );
 }

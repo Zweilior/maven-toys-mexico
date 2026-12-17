@@ -68,7 +68,7 @@ export default function CategoryBarChart({
       .call((axisG) => axisG.select('.domain').remove())
       .selectAll('text')
       .attr('fill', (d) =>
-        activeCategory !== 'ALL' && d === activeCategory ? '#1D4ED8' : '#0F172A'
+        activeCategory !== 'ALL' && d === activeCategory ? 'var(--cobalt-700)' : 'var(--text-primary)'
       )
       .attr('font-weight', (d) => (activeCategory !== 'ALL' && d === activeCategory ? 700 : 600))
       .attr('font-size', 12)
@@ -83,7 +83,7 @@ export default function CategoryBarChart({
       .attr('width', innerW)
       .attr('height', y.bandwidth())
       .attr('rx', 7)
-      .attr('fill', '#F1F5F9');
+      .attr('fill', 'var(--chart-track)');
 
     // Value bars
     g.selectAll('.cat-bar')
@@ -97,7 +97,7 @@ export default function CategoryBarChart({
       .attr('rx', 7)
       .attr('fill', (d, idx) => {
         if (activeCategory !== 'ALL') {
-          return d.category === activeCategory ? '#2563EB' : '#CBD5E1';
+          return d.category === activeCategory ? '#2563EB' : 'var(--chart-bar-dim)';
         }
         return idx === 0 ? '#2563EB' : idx === 1 ? '#3B82F6' : '#93C5FD';
       })
@@ -149,7 +149,7 @@ export default function CategoryBarChart({
         activeCategory === d.category || (activeCategory === 'ALL' && idx === 0) ? 700 : 600
       )
       .attr('fill', (d) =>
-        activeCategory !== 'ALL' && d.category !== activeCategory ? '#94A3B8' : '#334155'
+        activeCategory !== 'ALL' && d.category !== activeCategory ? 'var(--text-faint)' : 'var(--text-secondary)'
       )
       .text(formatBarLabel);
   }, [data, metric, activeCategory, width, hasData, onSelectCategory, onTooltip]);

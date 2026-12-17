@@ -58,6 +58,26 @@ export default function App() {
   const [tableSortKey, setTableSortKey] = useState('units91d');
   const [tableSortDir, setTableSortDir] = useState('desc');
   const [tooltip, setTooltip] = useState(null);
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem('maven-toys-theme') === 'dark' ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('maven-toys-theme', theme);
+    } catch {
+      // Ignore storage restrictions
+    }
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   useEffect(() => {
     let cancelled = false;
@@ -362,7 +382,12 @@ export default function App() {
   return (
     <main className="dashboard-shell">
       {/* Kerangka Persisten: Header & Navigasi 3 Tab */}
-      <HeaderNav activeTab={activeTab} onChangeTab={handleTabChange} />
+      <HeaderNav
+        activeTab={activeTab}
+        onChangeTab={handleTabChange}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
+      />
 
       {/* Kerangka Persisten: Global Filter Bar */}
       <GlobalFilterBar

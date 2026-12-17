@@ -3,9 +3,13 @@
   /* Surfaces */
   --bg-canvas: #f5f6f8;
   --bg-card: #ffffff;
+  --bg-header: rgba(255, 255, 255, 0.92);
   --bg-subtle: #f8fafc;
   --bg-muted: #f1f3f7;
   --bg-pill-track: #eef0f5;
+  --chart-grid: #eef1f6;
+  --chart-track: #f1f5f9;
+  --chart-bar-dim: #cbd5e1;
 
   /* Borders */
   --border-subtle: #e6e8ee;
@@ -31,6 +35,7 @@
   /* Active Pill Ink (Vessa top nav dark pill) */
   --ink-900: #18181b;
   --ink-800: #27272a;
+  --ink-active-text: #ffffff;
 
   /* Semantic Status (Colorblind-safe + high contrast) */
   --ok-text: #15803d;
@@ -74,7 +79,7 @@
 
   /* Shadows */
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.03), 0 4px 16px rgba(15, 23, 42, 0.03);
-  --shadow-card-hover: 0 14px 28px -6px rgba(15, 23, 42, 0.13), 0 4px 12px -2px rgba(37, 99, 235, 0.1);
+  --shadow-card-hover: 0 4px 14px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
   --shadow-tooltip: 0 12px 28px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(15, 23, 42, 0.06);
   --shadow-pill: 0 1px 3px rgba(15, 23, 42, 0.08);
 
@@ -84,4 +89,78 @@
 
   /* Transitions */
   --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark Theme Tokens — Slate Charcoal + Luminous Cobalt */
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-canvas: #0b1120;
+  --bg-card: #111827;
+  --bg-header: rgba(17, 24, 39, 0.88);
+  --bg-subtle: #162033;
+  --bg-muted: #1e293b;
+  --bg-pill-track: #0f172a;
+  --chart-grid: #1e293b;
+  --chart-track: #1e293b;
+  --chart-bar-dim: #334155;
+
+  /* Borders */
+  --border-subtle: #1f2937;
+  --border-default: #334155;
+  --border-strong: #475569;
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-faint: #64748b;
+
+  /* Brand Accent — Cobalt Blue (lifted for dark surfaces) */
+  --cobalt-50: rgba(37, 99, 235, 0.16);
+  --cobalt-100: rgba(59, 130, 246, 0.24);
+  --cobalt-200: rgba(96, 165, 250, 0.35);
+  --cobalt-400: #60a5fa;
+  --cobalt-500: #3b82f6;
+  --cobalt-600: #3b82f6;
+  --cobalt-700: #60a5fa;
+  --cobalt-800: #93c5fd;
+
+  /* Active Pill Ink (inverted high-contrast pill in dark mode) */
+  --ink-900: #f1f5f9;
+  --ink-800: #e2e8f0;
+  --ink-active-text: #0f172a;
+
+  /* Semantic Status (Dark-adapted high contrast) */
+  --ok-text: #4ade80;
+  --ok-fill: #22c55e;
+  --ok-bg: rgba(34, 197, 94, 0.14);
+  --ok-border: rgba(34, 197, 94, 0.3);
+
+  --warn-text: #fbbf24;
+  --warn-fill: #f59e0b;
+  --warn-bg: rgba(245, 158, 11, 0.14);
+  --warn-border: rgba(245, 158, 11, 0.32);
+
+  --danger-text: #f87171;
+  --danger-fill: #ef4444;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-border: rgba(239, 68, 68, 0.32);
+
+  --overstock-text: #38bdf8;
+  --overstock-fill: #0ea5e9;
+  --overstock-bg: rgba(14, 165, 233, 0.14);
+  --overstock-border: rgba(14, 165, 233, 0.3);
+
+  --neutral-text: #cbd5e1;
+  --neutral-fill: #64748b;
+  --neutral-bg: rgba(148, 163, 184, 0.14);
+  --neutral-border: rgba(148, 163, 184, 0.28);
+
+  /* Shadows */
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.25), 0 4px 16px rgba(0, 0, 0, 0.22);
+  --shadow-card-hover: 0 6px 20px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.24);
+  --shadow-tooltip: 0 14px 32px -6px rgba(0, 0, 0, 0.55), 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+  --shadow-pill: 0 1px 4px rgba(0, 0, 0, 0.35);
 }

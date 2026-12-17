@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronDown, ClipboardList, Search } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, ClipboardList, Search } from 'lucide-react';
 import { STOCK_STATUS_META, STOCK_STATUS_ORDER } from '../../utils/analytics';
 import {
   formatCurrencyFull,
@@ -237,10 +237,12 @@ export default function DiagnosticTable({
               <button
                 type="button"
                 className="page-btn"
+                aria-label="Halaman sebelumnya"
+                title="Halaman sebelumnya"
                 disabled={currentPage <= 1}
                 onClick={() => setRequestedPage((p) => Math.max(1, p - 1))}
               >
-                ← Sebelumnya
+                <ChevronLeft size={16} strokeWidth={2.2} aria-hidden="true" />
               </button>
               <span className="tabular-nums" style={{ padding: '0 6px', fontWeight: 600 }}>
                 Hal {currentPage} / {totalPages}
@@ -248,10 +250,12 @@ export default function DiagnosticTable({
               <button
                 type="button"
                 className="page-btn"
+                aria-label="Halaman berikutnya"
+                title="Halaman berikutnya"
                 disabled={currentPage >= totalPages}
                 onClick={() => setRequestedPage((p) => Math.min(totalPages, p + 1))}
               >
-                Berikutnya →
+                <ChevronRight size={16} strokeWidth={2.2} aria-hidden="true" />
               </button>
             </div>
           </div>

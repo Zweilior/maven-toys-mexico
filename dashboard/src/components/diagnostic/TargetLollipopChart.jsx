@@ -77,11 +77,11 @@ export default function TargetLollipopChart({
             return lbl.length > 22 ? `${lbl.slice(0, 20)}…` : lbl;
           })
       )
-      .call((axisG) => axisG.select('.domain').attr('stroke', '#CBD5E1'))
+      .call((axisG) => axisG.select('.domain').attr('stroke', 'var(--border-default)'))
       .selectAll('text')
       .attr('fill', (k) => {
         const d = byKey.get(k);
-        return d && d.stockCoverDays < TARGETS.stockCoverStore ? '#991B1B' : '#334155';
+        return d && d.stockCoverDays < TARGETS.stockCoverStore ? 'var(--danger-text)' : 'var(--text-secondary)';
       })
       .attr('font-weight', (k) => {
         const d = byKey.get(k);
@@ -222,7 +222,7 @@ export default function TargetLollipopChart({
       .attr('cy', (d) => (y(d.key) ?? 0) + y.bandwidth() / 2)
       .attr('r', mode === 'store' ? 5 : 6.5)
       .attr('fill', (d) => getColor(d.stockCoverDays))
-      .attr('stroke', '#FFFFFF')
+      .attr('stroke', 'var(--bg-card)')
       .attr('stroke-width', 1.8);
 
     // Value label with crisp white halo so labels near 14h never clash with dashed reference line
@@ -235,7 +235,7 @@ export default function TargetLollipopChart({
       .attr('font-weight', 700)
       .attr('fill', (d) => getColor(d.stockCoverDays))
       .attr('paint-order', 'stroke')
-      .attr('stroke', '#FFFFFF')
+      .attr('stroke', 'var(--bg-card)')
       .attr('stroke-width', 4.5)
       .attr('stroke-linejoin', 'round')
       .text((d) => `${d.stockCoverDays.toFixed(1).replace('.', ',')}h`);

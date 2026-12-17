@@ -87,7 +87,7 @@ export default function ProductScatterChart({
       .attr('x', innerW / 2)
       .attr('y', innerH + 34)
       .attr('text-anchor', 'middle')
-      .attr('fill', '#64748B')
+      .attr('fill', 'var(--text-muted)')
       .attr('font-size', 11)
       .attr('font-weight', 600)
       .text('Revenue per Produk (USD) →');
@@ -97,7 +97,7 @@ export default function ProductScatterChart({
       .attr('x', -innerH / 2)
       .attr('y', -38)
       .attr('text-anchor', 'middle')
-      .attr('fill', '#64748B')
+      .attr('fill', 'var(--text-muted)')
       .attr('font-size', 11)
       .attr('font-weight', 600)
       .text('Gross Profit Margin (%)');
@@ -133,14 +133,14 @@ export default function ProductScatterChart({
       .attr('x2', xRef)
       .attr('y1', 0)
       .attr('y2', innerH)
-      .attr('stroke', '#94A3B8')
+      .attr('stroke', 'var(--border-strong)')
       .attr('stroke-width', 1.2)
       .attr('stroke-dasharray', '4 4');
 
     g.append('text')
       .attr('x', Math.min(xRef + 6, innerW - 95))
       .attr('y', 12)
-      .attr('fill', '#64748B')
+      .attr('fill', 'var(--text-muted)')
       .attr('font-size', 10)
       .attr('font-weight', 600)
       .text('Rata-rata Revenue');
@@ -160,7 +160,7 @@ export default function ProductScatterChart({
         activeCategory !== 'ALL' && d.category !== activeCategory ? 0.14 : 0.78
       )
       .attr('stroke', (d) =>
-        activeCategory !== 'ALL' && d.category === activeCategory ? '#0F172A' : '#FFFFFF'
+        activeCategory !== 'ALL' && d.category === activeCategory ? 'var(--text-primary)' : 'var(--bg-card)'
       )
       .attr('stroke-width', (d) =>
         activeCategory !== 'ALL' && d.category === activeCategory ? 1.8 : 1.3
@@ -233,7 +233,7 @@ export default function ProductScatterChart({
       .attr('text-anchor', (d) => d.anchor)
       .attr('font-size', 10.5)
       .attr('font-weight', 700)
-      .attr('fill', (d) => (d.marginPct < TARGETS.marginPct ? '#B91C1C' : '#0F172A'))
+      .attr('fill', (d) => (d.marginPct < TARGETS.marginPct ? 'var(--danger-text)' : 'var(--text-primary)'))
       .style('pointer-events', 'none')
       .text((d) => d.text);
   }, [points, avgRevenue, avgMarginPct, refMode, activeCategory, width, hasData, onSelectCategory, onTooltip]);

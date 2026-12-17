@@ -98,7 +98,7 @@ export default function LocationDrilldownChart({
       )
       .call((axisG) => axisG.select('.domain').remove())
       .selectAll('text')
-      .attr('fill', (_, idx) => (idx === 0 ? '#0F172A' : '#334155'))
+      .attr('fill', (_, idx) => (idx === 0 ? 'var(--text-primary)' : 'var(--text-secondary)'))
       .attr('font-weight', (_, idx) => (idx === 0 ? 700 : 500))
       .attr('font-size', 11.5)
       .attr('dx', -8);
@@ -112,7 +112,7 @@ export default function LocationDrilldownChart({
       .attr('width', innerW)
       .attr('height', y.bandwidth())
       .attr('rx', 6)
-      .attr('fill', '#F1F5F9');
+      .attr('fill', 'var(--chart-track)');
 
     // Interactive value bars
     g.selectAll('.drill-bar')
@@ -200,7 +200,7 @@ export default function LocationDrilldownChart({
       .attr('y', (d) => (y(d.key) ?? 0) + y.bandwidth() / 2 + 4)
       .attr('font-size', 11)
       .attr('font-weight', (_, idx) => (idx === 0 ? 700 : 600))
-      .attr('fill', (_, idx) => (idx === 0 ? '#1D4ED8' : '#475569'))
+      .attr('fill', (_, idx) => (idx === 0 ? 'var(--cobalt-700)' : 'var(--text-secondary)'))
       .text((d) => {
         const base = formatMetricValue(d);
         if (width < 640 || d.stockCoverDays === null) return base;
