@@ -252,6 +252,20 @@ export default function LocationDrilldownChart({
         </div>
 
         <div className="chart-controls">
+          {/* Metric Selector */}
+          <div className="pill-toggle-group" role="group" aria-label="Metrik perbandingan">
+            {METRICS.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className={`pill-toggle-btn${metric === m.id ? ' active' : ''}`}
+                onClick={() => onMetricChange(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+
           {/* Contextual Sub-Toggle */}
           {!isDrilled && dimension === 'location' && metric !== 'marginPct' && (
             <div className="pill-toggle-group" role="group" aria-label="Mode agregasi lokasi">
@@ -290,20 +304,6 @@ export default function LocationDrilldownChart({
               </button>
             </div>
           )}
-
-          {/* Metric Selector */}
-          <div className="pill-toggle-group" role="group" aria-label="Metrik perbandingan">
-            {METRICS.map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                className={`pill-toggle-btn${metric === m.id ? ' active' : ''}`}
-                onClick={() => onMetricChange(m.id)}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
         </div>
       </div>
 
